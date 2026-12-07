@@ -3,8 +3,8 @@
 
 <head>
   <!-- Global site tag (gtag.js) - Google Analytics -- szekelydata -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-57335320-4"></script>
-  <script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-57335320-4" data-cfasync="false"></script>
+  <script data-cfasync="false">
     window.dataLayer = window.dataLayer || [];
     function gtag() { dataLayer.push(arguments); }
     gtag('js', new Date());
@@ -35,25 +35,25 @@
   <meta property="og:title" content="Most congested cities of the world | Kontext" />
   <meta property="twitter:title" content="Most congested cities of the world | Kontext" />
   <meta http-equiv="content-Type" content="text/html; charset=utf-8" />
-  <meta property="og:url" content="https://blog.csaladen.es/tomtom" />
-  <meta property="twitter:url" content="https://blog.csaladen.es/tomtom" />
+  <meta property="og:url" content="https://blog.csaladen.es/tomtom/" />
+  <meta property="twitter:url" content="https://blog.csaladen.es/tomtom/" />
   <meta property="og:site_name" content="Kontext" />
   <meta property="fb:admins" content="100943737036023614165" />
   <link rel="shortcut icon" href="https://blog.csaladen.es/favicon.ico" />
   <link rel="publisher" href="https://plus.google.com/106181965793093327960" />
 
 
-  <script src="https://cesium.com/downloads/cesiumjs/releases/1.63/Build/Cesium/Cesium.js"></script>
+  <script src="https://cesium.com/downloads/cesiumjs/releases/1.63/Build/Cesium/Cesium.js" data-cfasync="false"></script>
   <link href="https://cesium.com/downloads/cesiumjs/releases/1.63/Build/Cesium/Widgets/widgets.css" rel="stylesheet">
-  <script src="https://d3js.org/d3-collection.v1.min.js"></script>
-  <script src="https://d3js.org/d3-selection.v1.min.js"></script>
-  <script src="https://d3js.org/d3-dispatch.v1.min.js"></script>
-  <script src="https://d3js.org/d3-dsv.v1.min.js"></script>
-  <script src="https://d3js.org/d3-request.v1.min.js"></script>
-  <script src="https://d3js.org/d3-color.v1.min.js"></script>
-  <script src="https://d3js.org/d3-interpolate.v1.min.js"></script>
-  <script src="https://d3js.org/d3-scale-chromatic.v1.min.js"></script>
-  <script src="https://d3js.org/d3-scale.v3.min.js"></script>
+  <script src="https://d3js.org/d3-collection.v1.min.js" data-cfasync="false"></script>
+  <script src="https://d3js.org/d3-selection.v1.min.js" data-cfasync="false"></script>
+  <script src="https://d3js.org/d3-dispatch.v1.min.js" data-cfasync="false"></script>
+  <script src="https://d3js.org/d3-dsv.v1.min.js" data-cfasync="false"></script>
+  <script src="https://d3js.org/d3-request.v1.min.js" data-cfasync="false"></script>
+  <script src="https://d3js.org/d3-color.v1.min.js" data-cfasync="false"></script>
+  <script src="https://d3js.org/d3-interpolate.v1.min.js" data-cfasync="false"></script>
+  <script src="https://d3js.org/d3-scale-chromatic.v1.min.js" data-cfasync="false"></script>
+  <script src="https://d3js.org/d3-scale.v3.min.js" data-cfasync="false"></script>
   <style>
     html,
     body,
@@ -73,7 +73,7 @@
 
 <body>
   <div id="cesiumContainer"></div>
-  <script>
+  <script data-cfasync="false">
     Cesium.Ion.defaultAccessToken = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiJiZWYxMTQwMC1iZjRiLTQ2ZmQtYTk0MS0zNGI3MjI1MzRlZTYiLCJpZCI6MTY5MjcsInNjb3BlcyI6WyJhc3IiLCJnYyJdLCJpYXQiOjE1NzEzMjU3ODd9.InYGD_zyuB-tFLaIahXGyU5SoYyd5tjI3EaInQ5zrOs';
     var mobile = (!(window.matchMedia("(any-pointer:coarse)").matches));
     d3.csv("dcx.csv", function (rawdata) {
@@ -188,8 +188,8 @@
 
       var viewer = new Cesium.Viewer('cesiumContainer', {
         imageryProvider: new Cesium.OpenStreetMapImageryProvider({
-          url: 'https://cartodb-basemaps-{s}.global.ssl.fastly.net/dark_all/'
-          // url: 'https://cartodb-basemaps-{s}.global.ssl.fastly.net/light_all/'
+          url: 'https://{s}.basemaps.cartocdn.com/dark_all/'
+          // url: 'https://{s}.basemaps.cartocdn.com/light_all/'
         }),
         baseLayerPicker: false,
         shouldAnimate: true,
