@@ -3,8 +3,8 @@
 
 <head>
   <!-- Global site tag (gtag.js) - Google Analytics -- szekelydata -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-57335320-4"></script>
-  <script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-57335320-4" data-cfasync="false"></script>
+  <script data-cfasync="false">
     window.dataLayer = window.dataLayer || [];
     function gtag() { dataLayer.push(arguments); }
     gtag('js', new Date());
@@ -35,29 +35,29 @@
   <meta property="og:title" content="Metrocyclopaedia 🚇 Kontext" />
   <meta property="twitter:title" content="Metrocyclopaedia 🚇 Kontext" />
   <meta http-equiv="content-Type" content="text/html; charset=utf-8" />
-  <meta property="og:url" content="https://blog.csaladen.es/metro" />
-  <meta property="twitter:url" content="https://blog.csaladen.es/metro" />
+  <meta property="og:url" content="https://blog.csaladen.es/metro/" />
+  <meta property="twitter:url" content="https://blog.csaladen.es/metro/" />
   <meta property="og:site_name" content="Kontext" />
   <meta property="fb:admins" content="100943737036023614165" />
   <link rel="shortcut icon" href="https://blog.csaladen.es/favicon.ico" />
   <link rel="publisher" href="https://plus.google.com/106181965793093327960" />
 
 
-  <script src="https://cesium.com/downloads/cesiumjs/releases/1.63/Build/Cesium/Cesium.js"></script>
+  <script src="https://cesium.com/downloads/cesiumjs/releases/1.63/Build/Cesium/Cesium.js" data-cfasync="false"></script>
   <link href="https://cesium.com/downloads/cesiumjs/releases/1.63/Build/Cesium/Widgets/widgets.css" rel="stylesheet">
-  <script src="https://d3js.org/d3-collection.v1.min.js"></script>
-  <script src="https://d3js.org/d3-selection.v1.min.js"></script>
-  <script src="https://d3js.org/d3-dispatch.v1.min.js"></script>
-  <script src="https://d3js.org/d3-dsv.v1.min.js"></script>
-  <script src="https://d3js.org/d3-request.v1.min.js"></script>
-  <script src="https://d3js.org/d3-color.v1.min.js"></script>
-  <script src="https://d3js.org/d3-interpolate.v1.min.js"></script>
-  <script src="https://d3js.org/d3-scale-chromatic.v1.min.js"></script>
-  <script src="https://d3js.org/d3-scale.v3.min.js"></script>
+  <script src="https://d3js.org/d3-collection.v1.min.js" data-cfasync="false"></script>
+  <script src="https://d3js.org/d3-selection.v1.min.js" data-cfasync="false"></script>
+  <script src="https://d3js.org/d3-dispatch.v1.min.js" data-cfasync="false"></script>
+  <script src="https://d3js.org/d3-dsv.v1.min.js" data-cfasync="false"></script>
+  <script src="https://d3js.org/d3-request.v1.min.js" data-cfasync="false"></script>
+  <script src="https://d3js.org/d3-color.v1.min.js" data-cfasync="false"></script>
+  <script src="https://d3js.org/d3-interpolate.v1.min.js" data-cfasync="false"></script>
+  <script src="https://d3js.org/d3-scale-chromatic.v1.min.js" data-cfasync="false"></script>
+  <script src="https://d3js.org/d3-scale.v3.min.js" data-cfasync="false"></script>
 
 
-  <script src="jszip.min.js"></script>
-  <script src="JSZipUtils.min.js"></script>
+  <script src="jszip.min.js" data-cfasync="false"></script>
+  <script src="JSZipUtils.min.js" data-cfasync="false"></script>
 
   <!-- <link href="https://fonts.googleapis.com/css?family=Metrophobic|Hammersmith+One&display=swap" rel="stylesheet"> -->
 
@@ -141,8 +141,8 @@
 </head>
 
 <body>
-  <script src='//ajax.googleapis.com/ajax/libs/webfont/1.4.7/webfont.js?0fb003&0fb003'></script>
-  <script>
+  <script src='//ajax.googleapis.com/ajax/libs/webfont/1.4.7/webfont.js?0fb003&0fb003' data-cfasync="false"></script>
+  <script data-cfasync="false">
     WebFont.load({
       google: {
         families: ['Hammersmith One', 'Metrophobic']
@@ -150,7 +150,7 @@
     });
   </script>
   <div id="cesiumContainer"></div>
-  <script>
+  <script data-cfasync="false">
     Cesium.Ion.defaultAccessToken = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiJiZWYxMTQwMC1iZjRiLTQ2ZmQtYTk0MS0zNGI3MjI1MzRlZTYiLCJpZCI6MTY5MjcsInNjb3BlcyI6WyJhc3IiLCJnYyJdLCJpYXQiOjE1NzEzMjU3ODd9.InYGD_zyuB-tFLaIahXGyU5SoYyd5tjI3EaInQ5zrOs';
     var mobile = (window.matchMedia("(any-pointer:coarse)").matches);
     JSZipUtils.getBinaryContent("metrosy.zip", function (err, rawdata) {
@@ -407,8 +407,8 @@
 
       var viewer = new Cesium.Viewer('cesiumContainer', {
         imageryProvider: new Cesium.OpenStreetMapImageryProvider({
-          url: (dark) ? 'https://cartodb-basemaps-{s}.global.ssl.fastly.net/dark_all/'
-            : 'https://cartodb-basemaps-{s}.global.ssl.fastly.net/light_all/'
+          url: (dark) ? 'https://{s}.basemaps.cartocdn.com/dark_all/'
+            : 'https://{s}.basemaps.cartocdn.com/light_all/'
         }),
         baseLayerPicker: false,
         sceneModePicker: false,
@@ -596,7 +596,6 @@
         .attr("title", "data visualizations")
         .attr('href', 'https://public.flourish.studio/story/193465/embed')
         .style('font-size', '20px')
-        .on('click', function () { next(); })
       d3.select(".cesium-viewer-toolbar").insert("div")
         .attr("class", "cesium-button cesium-toolbar-button material-icons")
         .style("padding-left", "2px")
@@ -607,7 +606,6 @@
         .attr("title", "description")
         .attr('href', 'https://cutt.ly/2r2ntXY')
         .style('font-size', '20px')
-        .on('click', function () { next(); })
       d3.select(".cesium-viewer-toolbar").insert("div")
         .attr("class", "cesium-button")
         // .style("width", "100px")
@@ -629,7 +627,7 @@
         .style('font-size', '14px')
         .style('color', theme)
         .style("height", "18px")
-        .style("width", "110px")
+        .style("width", "160px")
         .style('border', 'none')
 
       d3.select('#citydrop').on('change', function () {
@@ -657,7 +655,7 @@
         .attr('target', '_blank')
         .attr("title", "fly to previous city")
         .style('font-size', '20px')
-        .on('click', function () { next(); })
+        .on('click', function () { prev(); })
       d3.select(".cesium-viewer-toolbar").insert("div")
         .attr("class", "cesium-button cesium-toolbar-button material-icons")
         .style("padding-left", "5px")
@@ -666,7 +664,7 @@
         .attr('target', '_blank')
         .attr("title", "fly to next city")
         .style('font-size', '20px')
-        .on('click', function () { prev(); })
+        .on('click', function () { next(); })
       d3.select(".cesium-viewer-cesiumWidgetContainer").append("div")
         .style("position", "absolute")
         .style("top", "10px")
@@ -741,12 +739,12 @@
             case 33: // pg up
             case 37: // left
             case 38: // up
-              next();
+              prev();
               break;
             case 34: // pg down
             case 39: // right
             case 40: // down 
-              prev();
+              next();
               break;
           }
 
