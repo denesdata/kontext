@@ -406,9 +406,9 @@
       })
 
       var viewer = new Cesium.Viewer('cesiumContainer', {
-        imageryProvider: new Cesium.OpenStreetMapImageryProvider({
-          url: (dark) ? 'https://{s}.basemaps.cartocdn.com/dark_all/'
-            : 'https://{s}.basemaps.cartocdn.com/light_all/'
+        imageryProvider: new Cesium.UrlTemplateImageryProvider({
+          url: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',
+          credit: 'Tiles © Esri — Earthstar Geographics'
         }),
         baseLayerPicker: false,
         sceneModePicker: false,
