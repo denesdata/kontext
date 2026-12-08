@@ -1,0 +1,1206 @@
+[
+  {
+    "url": "https://www.metrolinemap.com/metro/algiers/",
+    "slug": "algiers",
+    "name": "Algiers Metro",
+    "continent": "Africa",
+    "country": "Algeria"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/cairo/",
+    "slug": "cairo",
+    "name": "Cairo Metro",
+    "continent": "Africa",
+    "country": "Egypt"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/yerevan/",
+    "slug": "yerevan",
+    "name": "Yerevan Metro",
+    "continent": "Asia",
+    "country": "Armenia"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/baku/",
+    "slug": "baku",
+    "name": "Baku Metro",
+    "continent": "Asia",
+    "country": "Azerbaijan"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/beijing/",
+    "slug": "beijing",
+    "name": "Beijing Subway",
+    "continent": "Asia",
+    "country": "China"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/changchun/",
+    "slug": "changchun",
+    "name": "Changchun Subway",
+    "continent": "Asia",
+    "country": "China"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/changsha/",
+    "slug": "changsha",
+    "name": "Changsha Metro",
+    "continent": "Asia",
+    "country": "China"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/chengdu/",
+    "slug": "chengdu",
+    "name": "Chengdu Metro",
+    "continent": "Asia",
+    "country": "China"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/chongqing/",
+    "slug": "chongqing",
+    "name": "Chongqing Rail Transit",
+    "continent": "Asia",
+    "country": "China"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/dalian/",
+    "slug": "dalian",
+    "name": "Dalian Metro",
+    "continent": "Asia",
+    "country": "China"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/dongguan/",
+    "slug": "dongguan",
+    "name": "Dongguan Rail Transit",
+    "continent": "Asia",
+    "country": "China"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/fuzhou/",
+    "slug": "fuzhou",
+    "name": "Fuzhou Metro",
+    "continent": "Asia",
+    "country": "China"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/guangzhou/",
+    "slug": "guangzhou",
+    "name": "Guangzhou Metro",
+    "continent": "Asia",
+    "country": "China"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/guiyang/",
+    "slug": "guiyang",
+    "name": "Guiyang Metro",
+    "continent": "Asia",
+    "country": "China"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/hangzhou/",
+    "slug": "hangzhou",
+    "name": "Hangzhou Metro",
+    "continent": "Asia",
+    "country": "China"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/harbin/",
+    "slug": "harbin",
+    "name": "Harbin Metro",
+    "continent": "Asia",
+    "country": "China"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/hefei/",
+    "slug": "hefei",
+    "name": "Hefei Metro",
+    "continent": "Asia",
+    "country": "China"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/hong-kong/",
+    "slug": "hong-kong",
+    "name": "Hong Kong MTR",
+    "continent": "Asia",
+    "country": "China"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/jinan/",
+    "slug": "jinan",
+    "name": "Jinan Metro",
+    "continent": "Asia",
+    "country": "China"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/kunming/",
+    "slug": "kunming",
+    "name": "Kunming Rail Transit",
+    "continent": "Asia",
+    "country": "China"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/nanchang/",
+    "slug": "nanchang",
+    "name": "Nanchang Metro",
+    "continent": "Asia",
+    "country": "China"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/nanjing/",
+    "slug": "nanjing",
+    "name": "Nanjing Metro",
+    "continent": "Asia",
+    "country": "China"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/nanning/",
+    "slug": "nanning",
+    "name": "Nanning Rail Transit",
+    "continent": "Asia",
+    "country": "China"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/ningbo/",
+    "slug": "ningbo",
+    "name": "Ningbo Rail Transit",
+    "continent": "Asia",
+    "country": "China"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/qingdao/",
+    "slug": "qingdao",
+    "name": "Qingdao Metro",
+    "continent": "Asia",
+    "country": "China"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/shanghai/",
+    "slug": "shanghai",
+    "name": "Shanghai Metro",
+    "continent": "Asia",
+    "country": "China"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/shenyang/",
+    "slug": "shenyang",
+    "name": "Shenyang Metro",
+    "continent": "Asia",
+    "country": "China"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/shenzhen/",
+    "slug": "shenzhen",
+    "name": "Shenzhen Metro",
+    "continent": "Asia",
+    "country": "China"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/shijiazhuang/",
+    "slug": "shijiazhuang",
+    "name": "Shijiazhuang Metro",
+    "continent": "Asia",
+    "country": "China"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/suzhou/",
+    "slug": "suzhou",
+    "name": "Suzhou Rail Transit",
+    "continent": "Asia",
+    "country": "China"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/tianjin/",
+    "slug": "tianjin",
+    "name": "Tianjin Metro",
+    "continent": "Asia",
+    "country": "China"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/urumqi/",
+    "slug": "urumqi",
+    "name": "Ürümqi Metro",
+    "continent": "Asia",
+    "country": "China"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/wenzhou/",
+    "slug": "wenzhou",
+    "name": "Wenzhou Metro",
+    "continent": "Asia",
+    "country": "China"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/wuhan/",
+    "slug": "wuhan",
+    "name": "Wuhan Metro",
+    "continent": "Asia",
+    "country": "China"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/wuxi/",
+    "slug": "wuxi",
+    "name": "Wuxi Metro",
+    "continent": "Asia",
+    "country": "China"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/xiamen/",
+    "slug": "xiamen",
+    "name": "Xiamen Metro",
+    "continent": "Asia",
+    "country": "China"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/xian/",
+    "slug": "xian",
+    "name": "Xi'an Metro",
+    "continent": "Asia",
+    "country": "China"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/zhengzhou/",
+    "slug": "zhengzhou",
+    "name": "Zhengzhou Metro",
+    "continent": "Asia",
+    "country": "China"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/tbilisi/",
+    "slug": "tbilisi",
+    "name": "Tbilisi Metro",
+    "continent": "Asia",
+    "country": "Georgia"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/ahmedabad/",
+    "slug": "ahmedabad",
+    "name": "Ahmedabad Metro",
+    "continent": "Asia",
+    "country": "India"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/bangalore/",
+    "slug": "bangalore",
+    "name": "Bangalore Metro",
+    "continent": "Asia",
+    "country": "India"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/chennai/",
+    "slug": "chennai",
+    "name": "Chennai Metro",
+    "continent": "Asia",
+    "country": "India"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/delhi/",
+    "slug": "delhi",
+    "name": "Delhi Metro",
+    "continent": "Asia",
+    "country": "India"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/hyderabad/",
+    "slug": "hyderabad",
+    "name": "Hyderabad Metro",
+    "continent": "Asia",
+    "country": "India"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/jaipur/",
+    "slug": "jaipur",
+    "name": "Jaipur Metro",
+    "continent": "Asia",
+    "country": "India"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/kochi/",
+    "slug": "kochi",
+    "name": "Kochi Metro",
+    "continent": "Asia",
+    "country": "India"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/kolkata/",
+    "slug": "kolkata",
+    "name": "Kolkata Metro",
+    "continent": "Asia",
+    "country": "India"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/lucknow/",
+    "slug": "lucknow",
+    "name": "Lucknow Metro",
+    "continent": "Asia",
+    "country": "India"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/mumbai/",
+    "slug": "mumbai",
+    "name": "Mumbai Metro",
+    "continent": "Asia",
+    "country": "India"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/nagpur/",
+    "slug": "nagpur",
+    "name": "Nagpur Metro",
+    "continent": "Asia",
+    "country": "India"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/noida/",
+    "slug": "noida",
+    "name": "Noida Metro",
+    "continent": "Asia",
+    "country": "India"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/jakarta/",
+    "slug": "jakarta",
+    "name": "Jakarta MRT",
+    "continent": "Asia",
+    "country": "Indonesia"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/isfahan/",
+    "slug": "isfahan",
+    "name": "Isfahan Metro",
+    "continent": "Asia",
+    "country": "Iran"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/mashhad/",
+    "slug": "mashhad",
+    "name": "Mashhad Urban Railway",
+    "continent": "Asia",
+    "country": "Iran"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/shiraz/",
+    "slug": "shiraz",
+    "name": "Shiraz Metro",
+    "continent": "Asia",
+    "country": "Iran"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/tabriz/",
+    "slug": "tabriz",
+    "name": "Tabriz Metro",
+    "continent": "Asia",
+    "country": "Iran"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/tehran/",
+    "slug": "tehran",
+    "name": "Tehran Metro",
+    "continent": "Asia",
+    "country": "Iran"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/fukuoka/",
+    "slug": "fukuoka",
+    "name": "Fukuoka City Subway",
+    "continent": "Asia",
+    "country": "Japan"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/hiroshima/",
+    "slug": "hiroshima",
+    "name": "Hiroshima Rapid Transit Line",
+    "continent": "Asia",
+    "country": "Japan"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/kobe/",
+    "slug": "kobe",
+    "name": "Kobe Municipal Subway",
+    "continent": "Asia",
+    "country": "Japan"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/kyoto/",
+    "slug": "kyoto",
+    "name": "Kyoto Municipal Subway",
+    "continent": "Asia",
+    "country": "Japan"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/nagoya/",
+    "slug": "nagoya",
+    "name": "Nagoya Municipal Subway",
+    "continent": "Asia",
+    "country": "Japan"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/osaka/",
+    "slug": "osaka",
+    "name": "Osaka Municipal Subway",
+    "continent": "Asia",
+    "country": "Japan"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/sapporo/",
+    "slug": "sapporo",
+    "name": "Sapporo Municipal Subway",
+    "continent": "Asia",
+    "country": "Japan"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/sendai/",
+    "slug": "sendai",
+    "name": "Sendai Subway",
+    "continent": "Asia",
+    "country": "Japan"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/tokyo/",
+    "slug": "tokyo",
+    "name": "Tokyo Metro",
+    "continent": "Asia",
+    "country": "Japan"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/yokohama/",
+    "slug": "yokohama",
+    "name": "Yokohama Municipal Subway",
+    "continent": "Asia",
+    "country": "Japan"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/almaty/",
+    "slug": "almaty",
+    "name": "Almaty Metro",
+    "continent": "Asia",
+    "country": "Kazakhstan"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/pyongyang/",
+    "slug": "pyongyang",
+    "name": "Pyongyang Metro",
+    "continent": "Asia",
+    "country": "North Korea"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/busan/",
+    "slug": "busan",
+    "name": "Busan Metro",
+    "continent": "Asia",
+    "country": "South Korea"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/daegu/",
+    "slug": "daegu",
+    "name": "Daegu Metro",
+    "continent": "Asia",
+    "country": "South Korea"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/daejeon/",
+    "slug": "daejeon",
+    "name": "Daejeon Metro",
+    "continent": "Asia",
+    "country": "South Korea"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/gwangju/",
+    "slug": "gwangju",
+    "name": "Gwangju Metro",
+    "continent": "Asia",
+    "country": "South Korea"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/seoul/",
+    "slug": "seoul",
+    "name": "Seoul Metropolitan Subway",
+    "continent": "Asia",
+    "country": "South Korea"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/kuala-lumpur/",
+    "slug": "kuala-lumpur",
+    "name": "Kuala Lumpur Rapid Rail",
+    "continent": "Asia",
+    "country": "Malaysia"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/manila/",
+    "slug": "manila",
+    "name": "Manila Metro Rail Transit",
+    "continent": "Asia",
+    "country": "Philippines"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/doha/",
+    "slug": "doha",
+    "name": "Doha Metro",
+    "continent": "Asia",
+    "country": "Qatar"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/mecca/",
+    "slug": "mecca",
+    "name": "Mecca Metro",
+    "continent": "Asia",
+    "country": "Saudi Arabia"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/singapore/",
+    "slug": "singapore",
+    "name": "Singapore Mass Rapid Transit",
+    "continent": "Asia",
+    "country": "Singapore"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/kaohsiung/",
+    "slug": "kaohsiung",
+    "name": "Kaohsiung Mass Rapid Transit",
+    "continent": "Asia",
+    "country": "Taiwan"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/taipei/",
+    "slug": "taipei",
+    "name": "Taipei Metro",
+    "continent": "Asia",
+    "country": "Taiwan"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/taoyuan/",
+    "slug": "taoyuan",
+    "name": "Taoyuan Metro",
+    "continent": "Asia",
+    "country": "Taiwan"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/bangkok/",
+    "slug": "bangkok",
+    "name": "Bangkok Metro",
+    "continent": "Asia",
+    "country": "Thailand"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/dubai/",
+    "slug": "dubai",
+    "name": "Dubai Metro",
+    "continent": "Asia",
+    "country": "United Arab Emirates"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/tashkent/",
+    "slug": "tashkent",
+    "name": "Tashkent Metro",
+    "continent": "Asia",
+    "country": "Uzbekistan"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/sydney/",
+    "slug": "sydney",
+    "name": "Sydney Metro",
+    "continent": "Australia / Oceania",
+    "country": "Australia"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/vienna/",
+    "slug": "vienna",
+    "name": "Vienna U-Bahn",
+    "continent": "Europe",
+    "country": "Austria"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/minsk/",
+    "slug": "minsk",
+    "name": "Minsk Metro",
+    "continent": "Europe",
+    "country": "Belarus"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/brussels/",
+    "slug": "brussels",
+    "name": "Brussels Metro",
+    "continent": "Europe",
+    "country": "Belgium"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/sofia/",
+    "slug": "sofia",
+    "name": "Sofia Metro",
+    "continent": "Europe",
+    "country": "Bulgaria"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/prague/",
+    "slug": "prague",
+    "name": "Prague Metro",
+    "continent": "Europe",
+    "country": "Czech Republic"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/copenhagen/",
+    "slug": "copenhagen",
+    "name": "Copenhagen Metro",
+    "continent": "Europe",
+    "country": "Denmark"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/helsinki/",
+    "slug": "helsinki",
+    "name": "Helsinki Metro",
+    "continent": "Europe",
+    "country": "Finland"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/lille/",
+    "slug": "lille",
+    "name": "Lille Metro",
+    "continent": "Europe",
+    "country": "France"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/lyon/",
+    "slug": "lyon",
+    "name": "Lyon Metro",
+    "continent": "Europe",
+    "country": "France"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/marseille/",
+    "slug": "marseille",
+    "name": "Marseille Metro",
+    "continent": "Europe",
+    "country": "France"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/paris/",
+    "slug": "paris",
+    "name": "Paris Metro",
+    "continent": "Europe",
+    "country": "France"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/rennes/",
+    "slug": "rennes",
+    "name": "Rennes Metro",
+    "continent": "Europe",
+    "country": "France"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/toulouse/",
+    "slug": "toulouse",
+    "name": "Toulouse Metro",
+    "continent": "Europe",
+    "country": "France"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/berlin/",
+    "slug": "berlin",
+    "name": "Berlin U-Bahn",
+    "continent": "Europe",
+    "country": "Germany"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/hamburg/",
+    "slug": "hamburg",
+    "name": "Hamburg U-Bahn",
+    "continent": "Europe",
+    "country": "Germany"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/munich/",
+    "slug": "munich",
+    "name": "Munich U-Bahn",
+    "continent": "Europe",
+    "country": "Germany"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/nuremberg/",
+    "slug": "nuremberg",
+    "name": "Nuremberg U-Bahn",
+    "continent": "Europe",
+    "country": "Germany"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/athens/",
+    "slug": "athens",
+    "name": "Athens Metro",
+    "continent": "Europe",
+    "country": "Greece"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/budapest/",
+    "slug": "budapest",
+    "name": "Budapest Metro",
+    "continent": "Europe",
+    "country": "Hungary"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/brescia/",
+    "slug": "brescia",
+    "name": "Brescia Metro",
+    "continent": "Europe",
+    "country": "Italy"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/catania/",
+    "slug": "catania",
+    "name": "Catania Metro",
+    "continent": "Europe",
+    "country": "Italy"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/genoa/",
+    "slug": "genoa",
+    "name": "Genoa Metro",
+    "continent": "Europe",
+    "country": "Italy"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/milan/",
+    "slug": "milan",
+    "name": "Milan Metro",
+    "continent": "Europe",
+    "country": "Italy"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/naples/",
+    "slug": "naples",
+    "name": "Naples Metro",
+    "continent": "Europe",
+    "country": "Italy"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/rome/",
+    "slug": "rome",
+    "name": "Rome Metro",
+    "continent": "Europe",
+    "country": "Italy"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/turin/",
+    "slug": "turin",
+    "name": "Turin Metro",
+    "continent": "Europe",
+    "country": "Italy"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/amsterdam/",
+    "slug": "amsterdam",
+    "name": "Amsterdam Metro",
+    "continent": "Europe",
+    "country": "Netherlands"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/rotterdam/",
+    "slug": "rotterdam",
+    "name": "Rotterdam Metro",
+    "continent": "Europe",
+    "country": "Netherlands"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/oslo/",
+    "slug": "oslo",
+    "name": "Oslo Metro",
+    "continent": "Europe",
+    "country": "Norway"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/warsaw/",
+    "slug": "warsaw",
+    "name": "Warsaw Metro",
+    "continent": "Europe",
+    "country": "Poland"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/lisbon/",
+    "slug": "lisbon",
+    "name": "Lisbon Metro",
+    "continent": "Europe",
+    "country": "Portugal"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/bucharest/",
+    "slug": "bucharest",
+    "name": "Bucharest Metro",
+    "continent": "Europe",
+    "country": "Romania"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/kazan/",
+    "slug": "kazan",
+    "name": "Kazan Metro",
+    "continent": "Europe",
+    "country": "Russia"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/moscow/",
+    "slug": "moscow",
+    "name": "Moscow Metro",
+    "continent": "Europe",
+    "country": "Russia"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/nizhny-novgorod/",
+    "slug": "nizhny-novgorod",
+    "name": "Nizhny Novgorod Metro",
+    "continent": "Europe",
+    "country": "Russia"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/novosibirsk/",
+    "slug": "novosibirsk",
+    "name": "Novosibirsk Metro",
+    "continent": "Europe",
+    "country": "Russia"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/saint-petersburg/",
+    "slug": "saint-petersburg",
+    "name": "Saint Petersburg Metro",
+    "continent": "Europe",
+    "country": "Russia"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/samara/",
+    "slug": "samara",
+    "name": "Samara Metro",
+    "continent": "Europe",
+    "country": "Russia"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/yekaterinburg/",
+    "slug": "yekaterinburg",
+    "name": "Yekaterinburg Metro",
+    "continent": "Europe",
+    "country": "Russia"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/barcelona/",
+    "slug": "barcelona",
+    "name": "Barcelona Metro",
+    "continent": "Europe",
+    "country": "Spain"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/bilbao/",
+    "slug": "bilbao",
+    "name": "Metro Bilbao",
+    "continent": "Europe",
+    "country": "Spain"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/madrid/",
+    "slug": "madrid",
+    "name": "Madrid Metro",
+    "continent": "Europe",
+    "country": "Spain"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/stockholm/",
+    "slug": "stockholm",
+    "name": "Stockholm Metro",
+    "continent": "Europe",
+    "country": "Sweden"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/lausanne/",
+    "slug": "lausanne",
+    "name": "Lausanne Metro",
+    "continent": "Europe",
+    "country": "Switzerland"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/adana/",
+    "slug": "adana",
+    "name": "Adana Metro",
+    "continent": "Europe",
+    "country": "Turkey"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/ankara/",
+    "slug": "ankara",
+    "name": "Ankara Metro",
+    "continent": "Europe",
+    "country": "Turkey"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/bursa/",
+    "slug": "bursa",
+    "name": "Bursaray",
+    "continent": "Europe",
+    "country": "Turkey"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/istanbul/",
+    "slug": "istanbul",
+    "name": "Istanbul Metro",
+    "continent": "Europe",
+    "country": "Turkey"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/izmir/",
+    "slug": "izmir",
+    "name": "İzmir Metro",
+    "continent": "Europe",
+    "country": "Turkey"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/dnipro/",
+    "slug": "dnipro",
+    "name": "Dnipro Metro",
+    "continent": "Europe",
+    "country": "Ukraine"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/kharkiv/",
+    "slug": "kharkiv",
+    "name": "Kharkiv Metro",
+    "continent": "Europe",
+    "country": "Ukraine"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/kiev/",
+    "slug": "kiev",
+    "name": "Kiev Metro",
+    "continent": "Europe",
+    "country": "Ukraine"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/glasgow/",
+    "slug": "glasgow",
+    "name": "Glasgow Subway",
+    "continent": "Europe",
+    "country": "United Kingdom"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/london/",
+    "slug": "london",
+    "name": "London Underground",
+    "continent": "Europe",
+    "country": "United Kingdom"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/newcastle/",
+    "slug": "newcastle",
+    "name": "Tyne and Wear Metro",
+    "continent": "Europe",
+    "country": "United Kingdom"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/montreal/",
+    "slug": "montreal",
+    "name": "Montreal Metro",
+    "continent": "North America",
+    "country": "Canada"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/toronto/",
+    "slug": "toronto",
+    "name": "Toronto subway",
+    "continent": "North America",
+    "country": "Canada"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/vancouver/",
+    "slug": "vancouver",
+    "name": "Vancouver SkyTrain",
+    "continent": "North America",
+    "country": "Canada"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/santo-domingo/",
+    "slug": "santo-domingo",
+    "name": "Santo Domingo Metro",
+    "continent": "North America",
+    "country": "Dominican Republic"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/mexico-city/",
+    "slug": "mexico-city",
+    "name": "Mexico City Metro",
+    "continent": "North America",
+    "country": "Mexico"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/monterrey/",
+    "slug": "monterrey",
+    "name": "Monterrey Metro",
+    "continent": "North America",
+    "country": "Mexico"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/panama-city/",
+    "slug": "panama-city",
+    "name": "Panama Metro",
+    "continent": "North America",
+    "country": "Panama"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/puerto-rico/",
+    "slug": "puerto-rico",
+    "name": "Puerto Rico Tren Urbano",
+    "continent": "North America",
+    "country": "Puerto Rico"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/atlanta/",
+    "slug": "atlanta",
+    "name": "Atlanta Metro (MARTA)",
+    "continent": "North America",
+    "country": "United States"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/baltimore/",
+    "slug": "baltimore",
+    "name": "Baltimore Metro Subway",
+    "continent": "North America",
+    "country": "United States"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/boston/",
+    "slug": "boston",
+    "name": "Boston MBTA Subway",
+    "continent": "North America",
+    "country": "United States"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/chicago/",
+    "slug": "chicago",
+    "name": "Chicago \"L\"",
+    "continent": "North America",
+    "country": "United States"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/cleveland/",
+    "slug": "cleveland",
+    "name": "Cleveland RTA Rapid Transit",
+    "continent": "North America",
+    "country": "United States"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/los-angeles/",
+    "slug": "los-angeles",
+    "name": "Los Angeles Metro",
+    "continent": "North America",
+    "country": "United States"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/miami/",
+    "slug": "miami",
+    "name": "Miami Metrorail",
+    "continent": "North America",
+    "country": "United States"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/new-york-city/",
+    "slug": "new-york-city",
+    "name": "New York City Subway",
+    "continent": "North America",
+    "country": "United States"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/philadelphia/",
+    "slug": "philadelphia",
+    "name": "Philadelphia SEPTA and PATCO",
+    "continent": "North America",
+    "country": "United States"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/san-francisco/",
+    "slug": "san-francisco",
+    "name": "San Francisco BART",
+    "continent": "North America",
+    "country": "United States"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/washington/",
+    "slug": "washington",
+    "name": "Washington Metro",
+    "continent": "North America",
+    "country": "United States"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/buenos-aires/",
+    "slug": "buenos-aires",
+    "name": "Buenos Aires Underground",
+    "continent": "South America",
+    "country": "Argentina"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/belo-horizonte/",
+    "slug": "belo-horizonte",
+    "name": "Belo Horizonte Metro",
+    "continent": "South America",
+    "country": "Brazil"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/brasilia/",
+    "slug": "brasilia",
+    "name": "Brasília Metro",
+    "continent": "South America",
+    "country": "Brazil"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/porto-alegre/",
+    "slug": "porto-alegre",
+    "name": "Porto Alegre Metro",
+    "continent": "South America",
+    "country": "Brazil"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/recife/",
+    "slug": "recife",
+    "name": "Recife Metro",
+    "continent": "South America",
+    "country": "Brazil"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/rio-de-janeiro/",
+    "slug": "rio-de-janeiro",
+    "name": "Rio de Janeiro Metro",
+    "continent": "South America",
+    "country": "Brazil"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/salvador/",
+    "slug": "salvador",
+    "name": "Salvador Metro",
+    "continent": "South America",
+    "country": "Brazil"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/sao-paulo/",
+    "slug": "sao-paulo",
+    "name": "São Paulo Metro",
+    "continent": "South America",
+    "country": "Brazil"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/santiago/",
+    "slug": "santiago",
+    "name": "Santiago Metro",
+    "continent": "South America",
+    "country": "Chile"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/medellin/",
+    "slug": "medellin",
+    "name": "Medellín Metro",
+    "continent": "South America",
+    "country": "Columbia"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/lima/",
+    "slug": "lima",
+    "name": "Lima Metro",
+    "continent": "South America",
+    "country": "Peru"
+  },
+  {
+    "url": "https://www.metrolinemap.com/metro/caracas/",
+    "slug": "caracas",
+    "name": "Caracas Metro",
+    "continent": "South America",
+    "country": "Venezuela"
+  }
+]
