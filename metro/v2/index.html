@@ -153,7 +153,6 @@
       }
     });
   </script>
-  <div id="modebadge" style="position:absolute;z-index:999;top:10px;left:10px;background:rgba(0,0,0,.65);color:#9cf;padding:6px 10px;border-radius:6px;font:12px/1.3 Metrophobic,sans-serif;pointer-events:none">Metrocyclopaedia · curated ⇄ OSM</div>
   <div id="cesiumContainer"></div>
   <script data-cfasync="false">
     Cesium.Ion.defaultAccessToken = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiJiZWYxMTQwMC1iZjRiLTQ2ZmQtYTk0MS0zNGI3MjI1MzRlZTYiLCJpZCI6MTY5MjcsInNjb3BlcyI6WyJhc3IiLCJnYyJdLCJpYXQiOjE1NzEzMjU3ODd9.InYGD_zyuB-tFLaIahXGyU5SoYyd5tjI3EaInQ5zrOs';
@@ -178,6 +177,8 @@
       loaded = [];
       show_osm_metros = true;
       var osmGotAny = false;
+      var osmDataFiles = null; // JSZip files from osmdata.zip
+      var osmDataLoading = null;
       var dataMode = (function () {
         try {
           var q = new URLSearchParams(window.location.search).get('mode');
@@ -201,6 +202,31 @@
         return a1.substring(0, i);
       }
 
+
+      function ensureOsmData(cb) {
+        if (osmDataFiles) { cb(osmDataFiles); return; }
+        if (osmDataLoading) { osmDataLoading.push(cb); return; }
+        osmDataLoading = [cb];
+        JSZipUtils.getBinaryContent('osmdata.zip', function (err, raw) {
+          var files = {};
+          if (!err && raw) {
+            try { files = new JSZip(raw).files || {}; } catch (e) { files = {}; }
+          }
+          osmDataFiles = files;
+          var q = osmDataLoading; osmDataLoading = null;
+          q.forEach(function (fn) { fn(osmDataFiles); });
+        });
+      }
+
+      function readOsmFile(files, name) {
+        if (!files) return null;
+        var f = files[name] || files['osmdata/' + name];
+        if (!f) return null;
+        var txt = f.asText();
+        if (!txt || txt.charAt(0) === '<') return null;
+        return txt;
+      }
+
       function get_yaml(metro, iteration) {
 
         if (iteration <= ((show_osm_metros) ? -1 : 0)) {
@@ -216,19 +242,20 @@
           lr = metro['lr'][iteration]
           // console.log(lr, iteration)
           console.log('Loading OSM data for ' + lr.name + '...')
-          yaml = 'https://web.archive.org/web/2021id_/http://osm-subway.maps.me/' + lr['id'] + '.yaml';
-          json = 'https://web.archive.org/web/2021id_/http://osm-subway.maps.me/' + lr['id'] + '.geojson';
-          lr.url = 'https://web.archive.org/web/2021/http://osm-subway.maps.me/';
+          lr.url = 'https://www.openstreetmap.org/';
           lr.desc = '';
-          const proxyurl = ""; // live OSM feed offline; using Wayback 2021 snapshot
-          fetch(yaml)
-            .then(response => response.text())
-            .then(function (contents) {
-              yamldoc = jsyaml.load(contents)
-              fetch(json)
-                .then(response => response.text())
-                .then(function (contents) {
-                  jsondoc = JSON.parse(contents)
+          ensureOsmData(function (files) {
+                  var ytxt = readOsmFile(files, lr['id'] + '.yaml');
+                  var jtxt = readOsmFile(files, lr['id'] + '.geojson');
+                  if (!ytxt || !jtxt) { get_yaml(metro, iteration - 1); return; }
+                  var yamldoc, jsondoc;
+                  try {
+                    yamldoc = jsyaml.load(ytxt);
+                    jsondoc = JSON.parse(jtxt);
+                  } catch (e) { get_yaml(metro, iteration - 1); return; }
+                  if (!yamldoc || !yamldoc.routes || !jsondoc || !jsondoc.features) {
+                    get_yaml(metro, iteration - 1); return;
+                  }
                   ylines = {}
                   ystations = {}
                   ydata = [czml]
@@ -327,10 +354,7 @@
                   osmGotAny = true;
                   viewer.dataSources.add(Cesium.CzmlDataSource.load(ydata))
                   get_yaml(metro, iteration - 1)
-                })
-                .catch(function () { get_yaml(metro, iteration - 1) })
-            })
-            .catch(function () { get_yaml(metro, iteration - 1) })
+          })
         }
       }
 
@@ -629,23 +653,15 @@
         var el = d3.select('#source');
         if (el.empty()) return;
         if (kind === 'osm') {
-          el.html('🗺 OSM geometry (Wayback maps.me) · more current, less curated — <a href="#" id="modeflip" style="color:' + theme + ';">switch to metrolinemap</a>');
+          el.html('🗺 OSM geometry · more current, less curated');
         } else if (kind === 'fallback') {
-          el.html('⚠ OSM unavailable · showing curated metrolinemap — <a href="#" id="modeflip" style="color:' + theme + ';">retry OSM</a>');
+          el.html('Ⓜ curated metrolinemap · OSM dump missing for this city');
         } else {
-          el.html('Ⓜ curated <b><a target="_blank" href="//metrolinemap.com">metrolinemap.com</a></b> · lags a bit — <a href="#" id="modeflip" style="color:' + theme + ';">switch to OSM</a>');
-        }
-        d3.select('#modeflip').on('click', function (event) {
-          if (event && event.preventDefault) event.preventDefault();
-          toggleDataMode();
-        });
-        var badge = d3.select('#modebadge');
-        if (!badge.empty()) {
-          badge.text(dataMode === 'osm' ? 'Mode: OSM (live-ish)' : 'Mode: curated metrolinemap');
+          el.html('Ⓜ curated <b><a target="_blank" href="//metrolinemap.com">metrolinemap.com</a></b>');
         }
         var btn = d3.select('#modetoggle');
         if (!btn.empty()) {
-          btn.text(dataMode === 'osm' ? '🗺 OSM' : 'Ⓜ MLM');
+          btn.text(dataMode === 'osm' ? '🗺 OSM data' : 'Ⓜ curated');
           btn.attr('title', dataMode === 'osm'
             ? 'OSM geometry (more up to date, unreliable) — click for curated metrolinemap'
             : 'Curated metrolinemap (lags a bit) — click for OSM');
@@ -881,16 +897,20 @@
 
       d3.select(".cesium-viewer-toolbar").insert("div")
         .attr("class", "cesium-button cesium-toolbar-button")
-        .style("padding", "0 6px")
-        .style("min-width", "52px")
+        .style("padding", "2px 12px")
+        .style("min-width", "118px")
+        .style("width", "118px")
         .append('a')
         .attr('id', 'modetoggle')
-        .text(dataMode === 'osm' ? '🗺 OSM' : 'Ⓜ MLM')
+        .text(dataMode === 'osm' ? '🗺 OSM data' : 'Ⓜ curated')
         .attr("title", dataMode === 'osm'
           ? 'OSM geometry (more up to date, unreliable) — click for curated metrolinemap'
           : 'Curated metrolinemap (lags a bit) — click for OSM')
         .style('font-size', '13px')
         .style('font-family', "'Metrophobic', sans-serif")
+        .style('display', 'inline-block')
+        .style('width', '100%')
+        .style('text-align', 'center')
         .on('click', function () { toggleDataMode(); })
       d3.select(".cesium-viewer-toolbar").insert("div")
         .attr("class", "cesium-button cesium-toolbar-button material-icons")
