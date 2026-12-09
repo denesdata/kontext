@@ -21,7 +21,7 @@
     content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no">
   <title>Metrocyclopaedia 🚇 Kontext</title>
   <meta name="description"
-    content="🚇 Metrocyclopaedia | Interactive map of all metro systems of the world (2026 data update) #dataviz #cesiumjs #cesium @csaladenes" />
+    content="🚇 Metrocyclopaedia | Interactive map of all metro systems of the world #dataviz #cesiumjs #cesium @csaladenes" />
   <meta name="keywords"
     content="csaladenes, d3.js, data visualization, metro, subway, metropolitan, mbta, mtr, rapid transit, infographic, d3plus, d3, cesium, cesiumjs, map, interactivemap, data visualization, mit oec, mit, mit atlas, macro connections, tomtom, gps, congestion, global cities, city, population" />
   <meta property="og:image" content="https://blog.csaladen.es/metro/snapshot.png" />
@@ -29,9 +29,9 @@
   <meta property="og:image:height" content="665px" />
   <meta property="twitter:image" content="https://blog.csaladen.es/metro/snapshot.png" />
   <meta property="og:description"
-    content="🚇 Metrocyclopaedia | Interactive map of all metro systems of the world (2026 data update) #dataviz #cesiumjs #cesium @csaladenes" />
+    content="🚇 Metrocyclopaedia | Interactive map of all metro systems of the world #dataviz #cesiumjs #cesium @csaladenes" />
   <meta property="twitter:description"
-    content="🚇 Metrocyclopaedia | Interactive map of all metro systems of the world (2026 data update) #dataviz #cesiumjs #cesium @csaladenes" />
+    content="🚇 Metrocyclopaedia | Interactive map of all metro systems of the world #dataviz #cesiumjs #cesium @csaladenes" />
   <meta property="og:title" content="Metrocyclopaedia 🚇 Kontext" />
   <meta property="twitter:title" content="Metrocyclopaedia 🚇 Kontext" />
   <meta http-equiv="content-Type" content="text/html; charset=utf-8" />
@@ -58,6 +58,10 @@
 
   <script src="jszip.min.js" data-cfasync="false"></script>
   <script src="JSZipUtils.min.js" data-cfasync="false"></script>
+
+  <!-- esprima required only for !!js/function -->
+  <!-- <script src="esprima.js" data-cfasync="false"></script> -->
+  <script src="js-yaml.min.js" data-cfasync="false"></script>
 
   <!-- <link href="https://fonts.googleapis.com/css?family=Metrophobic|Hammersmith+One&display=swap" rel="stylesheet"> -->
 
@@ -149,17 +153,186 @@
       }
     });
   </script>
-  <div id="v2badge" style="position:absolute;z-index:999;top:10px;left:10px;background:rgba(0,0,0,.65);color:#9cf;padding:6px 10px;border-radius:6px;font:12px/1.3 Metrophobic,sans-serif;pointer-events:none">Metrocyclopaedia · 2026 metrolinemap refresh</div>
+  <div id="modebadge" style="position:absolute;z-index:999;top:10px;left:10px;background:rgba(0,0,0,.65);color:#9cf;padding:6px 10px;border-radius:6px;font:12px/1.3 Metrophobic,sans-serif;pointer-events:none">Metrocyclopaedia · curated ⇄ OSM</div>
   <div id="cesiumContainer"></div>
   <script data-cfasync="false">
     Cesium.Ion.defaultAccessToken = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiJiZWYxMTQwMC1iZjRiLTQ2ZmQtYTk0MS0zNGI3MjI1MzRlZTYiLCJpZCI6MTY5MjcsInNjb3BlcyI6WyJhc3IiLCJnYyJdLCJpYXQiOjE1NzEzMjU3ODd9.InYGD_zyuB-tFLaIahXGyU5SoYyd5tjI3EaInQ5zrOs';
     var mobile = (window.matchMedia("(any-pointer:coarse)").matches);
-    JSZipUtils.getBinaryContent("metrosy.zip", function (err, rawdata) {
+    JSZipUtils.getBinaryContent("metrosx.zip", function (err, rawdata) {
       var zip = new JSZip(rawdata);
-      var qdata = JSON.parse(zip.files["metrosy.json"].asText());
+      var qdata = JSON.parse(zip.files["metrosx.json"].asText());
       var metros = Object.values(qdata)
 
       // console.log(metros)
+
+      var czml = {
+        "id": "document",
+        "name": "Metros",
+        "version": "1.0"
+      };
+
+      loaddata = {
+        'labels': [czml]
+      };
+
+      loaded = [];
+      show_osm_metros = true;
+      var osmGotAny = false;
+      var dataMode = (function () {
+        try {
+          var q = new URLSearchParams(window.location.search).get('mode');
+          if (q === 'osm') return 'osm';
+          if (q === 'metro' || q === 'metrolinemap') return 'metrolinemap';
+        } catch (e) { }
+        if (window.location.hash === '#osm') return 'osm';
+        return 'metrolinemap';
+      })();
+
+      var start = 'https://www.metrolinemap.com/metro/budapest/'
+
+      function station_cleaner(stationr) {
+        return String(stationr).slice(0, String(stationr).lastIndexOf('(') - 1)
+      }
+
+      function sharedStart(array) {
+        var A = array.concat().sort(),
+          a1 = A[0], a2 = A[A.length - 1], L = a1.length, i = 0;
+        while (i < L && a1.charAt(i) === a2.charAt(i)) i++;
+        return a1.substring(0, i);
+      }
+
+      function get_yaml(metro, iteration) {
+
+        if (iteration <= ((show_osm_metros) ? -1 : 0)) {
+          // finished OSM attempts
+          if (dataMode === 'osm' && !osmGotAny) {
+            console.log('OSM overlay unavailable — falling back to curated metrolinemap for ' + metro.name)
+            viewer.dataSources.add(Cesium.CzmlDataSource.load(loaddata[metro.url]))
+            setSourceLabel('fallback')
+          }
+          return;
+        }
+        if (true) {
+          lr = metro['lr'][iteration]
+          // console.log(lr, iteration)
+          console.log('Loading OSM data for ' + lr.name + '...')
+          yaml = 'https://web.archive.org/web/2021id_/http://osm-subway.maps.me/' + lr['id'] + '.yaml';
+          json = 'https://web.archive.org/web/2021id_/http://osm-subway.maps.me/' + lr['id'] + '.geojson';
+          lr.url = 'https://web.archive.org/web/2021/http://osm-subway.maps.me/';
+          lr.desc = '';
+          const proxyurl = ""; // live OSM feed offline; using Wayback 2021 snapshot
+          fetch(yaml)
+            .then(response => response.text())
+            .then(function (contents) {
+              yamldoc = jsyaml.load(contents)
+              fetch(json)
+                .then(response => response.text())
+                .then(function (contents) {
+                  jsondoc = JSON.parse(contents)
+                  ylines = {}
+                  ystations = {}
+                  ydata = [czml]
+                  // console.log(yamldoc, jsondoc)
+                  co = 0;
+                  yamldoc.routes.forEach(function (route) {
+                    itineraries = {}
+                    Object.values(route.itineraries).forEach(function (itinerary) {
+                      id = String(co)
+                      co = co + 1;
+                      branch = station_cleaner(itinerary.slice(0, 1)) + ' - ' + station_cleaner(itinerary.slice(itinerary.length - 1))
+                      ylines[id] = { "name": route.ref, "id": id, "branch": branch, "color": '', 'path': [] }
+                      route.stations.forEach(function (station) {
+                        if (Object.keys(ystations).indexOf(station) < 0) {
+                          ystations[station] = { 'lines': [], 'branches': [], 'url': '#', 'color': route.colour, 'name': station, 'lat': 0, 'lon': 0 }
+                        }
+                        if (ystations[station].lines.indexOf(route.ref) < 0) {
+                          ystations[station].lines.push(route.ref)
+                        }
+                        ystations[station].branches.push(id)
+                      })
+                    })
+                  })
+                  co = 0;
+                  jsondoc.features.forEach(function (feature) {
+                    id = String(co)
+                    co = co + 1;
+                    if (feature.geometry.type == "LineString") {
+                      if (Object.keys(ylines).indexOf(id) > -1) {
+                        feature.geometry.coordinates.forEach(function (c) {
+                          ylines[id].path.push({ 'lat': c[1], 'lng': c[0] })
+                        })
+                        ylines[id].color = feature.properties.stroke;
+                        ylines[id].name = feature.properties.ref
+                        ylines[id].branch = feature.properties.name
+                      }
+                    }
+                    else if (feature.geometry.type == "Point") {
+                      if (Object.keys(feature.properties).indexOf('name') > -1) {
+                        station = feature.properties.name
+                        if (Object.keys(ystations).indexOf(station) > -1) {
+                          ystations[station]['lon'] = feature.geometry.coordinates[0];
+                          ystations[station]['lat'] = feature.geometry.coordinates[1];
+                        }
+                      }
+                    }
+                  })
+                  if (Object.keys(yamldoc).indexOf('transfers') > -1) {
+                    if (yamldoc.transfers) {
+                      yamldoc.transfers.forEach(function (transfer) {
+                        common = sharedStart(transfer)
+                        if (common) {
+                          ystations[common] = ystations[station_cleaner(transfer[0])]
+                          ystations[common]['name'] = common
+                          transfer.forEach(function (station, i) {
+                            if (i > 0) {
+                              ystations[common]['lines'] = ystations[common]['lines'].concat(
+                                ystations[station_cleaner(station)]['lines'])
+                              ystations[common]['branches'] = ystations[common]['branches'].concat(
+                                ystations[station_cleaner(station)]['branches'])
+                            }
+                          })
+                          transfer.forEach(function (station, i) {
+                            delete ystations[station_cleaner(station)];
+                          })
+                        }
+                      })
+                    }
+                  }
+
+                  lr['lines'] = Object.values(ylines)
+                  lr['stations'] = Object.values(ystations)
+                  // console.log(lr)
+
+                  if (!mobile)
+                    ydata.push(get_metro_label(lr));
+
+                  lr.stations.forEach(function (station, i) {
+
+                    radius = (station.lines.length > 1) ? 150 : 100;
+                    height = (station.lines.length > 1) ? 120 : 100;
+                    opacity = (station.lines.length > 1) ? opaque : 255;
+                    station.color = [hexToRgb(color(lr.lines, station.lines, station.branches)[0]).r,
+                    hexToRgb(color(lr.lines, station.lines, station.branches)[0]).g,
+                    hexToRgb(color(lr.lines, station.lines, station.branches)[0]).b, opacity]
+
+                    ydata.push(get_station_glyph(lr, station));
+                    if (!mobile)
+                      ydata.push(get_station_label(lr, station))
+                  });
+                  lr.lines.forEach(function (line) {
+                    ydata.push(get_line_glyph(lr, line))
+                  })
+
+                  if (!osmGotAny) setSourceLabel('osm');
+                  osmGotAny = true;
+                  viewer.dataSources.add(Cesium.CzmlDataSource.load(ydata))
+                  get_yaml(metro, iteration - 1)
+                })
+                .catch(function () { get_yaml(metro, iteration - 1) })
+            })
+            .catch(function () { get_yaml(metro, iteration - 1) })
+        }
+      }
 
       var dark = true;
       var opaque = 255;
@@ -174,18 +347,6 @@
       //var fontload = '<style>@font-face {font - family: "Metrophobic";src: url(//blog.csaladen.es/metro/Metrophobic - Regular.ttf) format("truetype");}</style>'
       var fontstyle = fontload +
         '<style>html,body,div,a,td,table{color: ' + stationcolor + ';text-decoration:none;overflow:hidden;}</style>';
-
-      var czml = {
-        "id": "document",
-        "name": "Metros",
-        "version": "1.0"
-      };
-
-      loaddata = {
-        'labels': [czml]
-      };
-
-      loaded = [];
 
       function color(mlines, slines, sbranches) {
         e = []
@@ -273,69 +434,135 @@
         return r
       }
 
-      metros.forEach(function (metro, i) {
-        // if ((['Budapest Metro', 'Santiago Metro', 'London Underground'].indexOf(metro.name) > -1)) {
-          if (true) {
+      function get_station_label(metro, station) {
+        return {
+          "id": metro.name + ' | ' + station.name + '2',
+          "name": station.name,
+          "description": fontstyle + '<a style="text-decoration:none;font-family:Metrophobic;" target="_blank" href="' + station.url + '"><table>' +
+            colored(station.name, metro.lines, station.lines, station.branches) +
+            '</table></a>',
+          "position": {
+            "cartographicDegrees": [station.lon, station.lat, 180]
+          },
+          "label": {
+            "fillColor": {
+              "rgba": Cesium.Color.fromBytes(station.color[0], station.color[1],
+                station.color[2], station.color[3]).brighten(0.4, new Cesium.Color()).toBytes()
+            },
+            // "fillColor": { "rgba": station.color },
+            // "fillColor": { "rgba": [red, green, blue, 255] },
+            "font": ((station.lines.length > 1) ? 14 : 12) + "pt " + myfont,
+            "horizontalOrigin": "CENTER",
+            "pixelOffset": {
+              "cartesian2": [0, 0]
+            },
+            "translucencyByDistance": {
+              "nearFarScalar": [15000, 1, 19000, 0]
+            },
+            "outlineColor": { "rgba": (dark) ? [0, 0, 0, 255] : [255, 255, 255, 255] },
+            "outlineWidth": ((station.lines.length > 1) ? 2 : 2),
+            "style": "FILL_AND_OUTLINE",
+            "text": station.name
+          }
+        }
+      }
 
-          centrals = central(metro.stations, []);
-          coords = centrals[0];
-          continent = metro.geo.continent;
+      function get_station_glyph(metro, station) {
+        return {
+          "id": metro.name + ' | ' + station.name,
+          "name": station.name,
+          "description": fontstyle + '<a style="text-decoration:none;font-family:Metrophobic;" target="_blank" href="' + station.url + '"><table>' +
+            colored(station.name, metro.lines, station.lines, station.branches) +
+            '</table></a>',
+          "position": {
+            "cartographicDegrees": [station.lon, station.lat, 40]
+          },
+          "cylinder": {
+            // "show": false,
+            "length": height * (0.95 + Math.random() / 10),
+            "topRadius": radius,
+            "bottomRadius": radius,
+            "slices": 8,
+            "material": {
+              "solidColor": {
+                "color": {
+                  'rgba': station.color
+                }
+              }
+            }
+          }
+        }
+      }
+
+      function get_metro_label(metro) {
+        centrals = central(metro.stations, []);
+        coords = centrals[0];
+        return {
+          "id": metro.url,
+          "name": metro.name,
+          "type": 'system',
+          "description": fontstyle + '<a style="text-decoration:none;font-family:Metrophobic;" target="_blank" href="' + metro.url + '"><table><tr><td>' +
+            metro.desc + '</td></tr></table></a>',
+          "position": {
+            "cartographicDegrees": [coords[1], coords[0], 100]
+          },
+          "label": {
+            "fillColor": { "rgba": [red, green, blue, 255] },
+            "font": "14pt " + myfont,
+            "horizontalOrigin": "CENTER",
+            "translucencyByDistance": {
+              "nearFarScalar": [50000, 0, 100000, 1]
+            },
+            "style": "FILL",
+            "text": metro.name
+          }
+        }
+      }
+
+      function get_line_glyph(metro, line) {
+        return {
+          "id": metro.name + ' | ' + line.id + Math.random(),
+          "name": line.name,
+          "description": fontstyle + '<table style="font-family:Metrophobic;"><tr><td style="text-align:center;text-shadow: 1px 1px 0px #000000;padding:3px;font-family:' + myfont + ';background-color:' +
+            color(metro.lines, [line.name], [line.id])[0] + '";>' +
+            line.name + '</td><td style="padding-left:3px;">' +
+            branches(color(metro.lines, [line.name], [line.id])[1]) +
+            '</tr></td></table>',
+          "corridor": {
+            "positions": {
+              "cartographicDegrees": degrees(line.path)
+            },
+            "material": {
+              "solidColor": {
+                "color": {
+                  "rgba": [hexToRgb(line.color).r,
+                  hexToRgb(line.color).g,
+                  hexToRgb(line.color).b, opaque]
+                }
+              },
+            },
+            "width": 60 * (0.95 + Math.random() / 10),
+            "extrudedHeight": 60 * (0.95 + Math.random() / 10),
+            "height": 20,
+            "clampToGround": true,
+            "cornerType": "MITERED",
+            // "distanceDisplayCondition": new Cesium.DistanceDisplayCondition(10.0, 20.0)
+          }
+        }
+      }
+
+      metros.forEach(function (metro, i) {
+        // if ((['Budapest Metro', 'Bucharest Metro', 'Vienna U-Bahn', 'London Underground'].indexOf(metro.name) > -1)) {
+        // if ((['Budapest Metro'].indexOf(metro.name) > -1)) {
+        if (true) {
+
+          // centrals = central(metro.stations, []);
+          // coords = centrals[0];
+          // continent = metro.geo.continent;
           loaddata[metro.url] = [czml]
 
           if (!mobile)
-            loaddata['labels'].push({
-              "id": metro.url,
-              "name": metro.name,
-              "type": 'system',
-              "description": fontstyle + '<a style="text-decoration:none;font-family:Metrophobic;" target="_blank" href="' + metro.url + '"><table><tr><td>' +
-                metro.desc + '</td></tr></table></a>',
-              "position": {
-                "cartographicDegrees": [coords[1], coords[0], 100]
-              },
-              "label": {
-                "fillColor": { "rgba": [red, green, blue, 255] },
-                "font": "14pt " + myfont,
-                "horizontalOrigin": "CENTER",
-                "translucencyByDistance": {
-                  "nearFarScalar": [50000, 0, 100000, 1]
-                },
-                "style": "FILL",
-                "text": metro.name
-              }
-            });
-
-          metro.lines.forEach(function (line, i) {
-            mobileload = (mobile) ? loaddata[metro.url] : loaddata['labels']
-            mobileload.push({
-              "id": metro.name + ' | ' + line.id,
-              "name": line.name,
-              "description": fontstyle + '<table style="font-family:Metrophobic;"><tr><td style="text-align:center;text-shadow: 1px 1px 0px #000000;padding:3px;font-family:' + myfont + ';background-color:' +
-                color(metro.lines, [line.name], [line.id])[0] + '";>' +
-                line.name + '</td><td style="padding-left:3px;">' +
-                branches(color(metro.lines, [line.name], [line.id])[1]) +
-                '</tr></td></table>',
-              "corridor": {
-                "positions": {
-                  "cartographicDegrees": degrees(line.path)
-                },
-                "material": {
-                  "solidColor": {
-                    "color": {
-                      "rgba": [hexToRgb(line.color).r,
-                      hexToRgb(line.color).g,
-                      hexToRgb(line.color).b, opaque]
-                    }
-                  },
-                },
-                "width": 60 * (0.95 + Math.random() / 10),
-                "extrudedHeight": 60 * (0.95 + Math.random() / 10),
-                "height": 20,
-                "clampToGround": true,
-                "cornerType": "MITERED",
-                // "distanceDisplayCondition": new Cesium.DistanceDisplayCondition(10.0, 20.0)
-              }
-            })
-          });
+            loaddata['labels'].push(get_metro_label(metro));
 
           metro.stations.forEach(function (station, i) {
 
@@ -347,69 +574,21 @@
             hexToRgb(color(metro.lines, station.lines, station.branches)[0]).b, opacity]
 
             mobileload = (mobile) ? loaddata[metro.url] : loaddata['labels']
-            mobileload.push({
-              "id": metro.name + ' | ' + station.name,
-              "name": station.name,
-              "description": fontstyle + '<a style="text-decoration:none;font-family:Metrophobic;" target="_blank" href="' + station.url + '"><table>' +
-                colored(station.name, metro.lines, station.lines, station.branches) +
-                '</table></a>',
-              "position": {
-                "cartographicDegrees": [station.lon, station.lat, 40]
-              },
-              "cylinder": {
-                // "show": false,
-                "length": height * (0.95 + Math.random() / 10),
-                "topRadius": radius,
-                "bottomRadius": radius,
-                "slices": 8,
-                "material": {
-                  "solidColor": {
-                    "color": {
-                      'rgba': station.color
-                    }
-                  }
-                }
-              }
-            });
+            mobileload.push(get_station_glyph(metro, station));
             if (!mobile)
-              loaddata[metro.url].push({
-                "id": metro.name + ' | ' + station.name + '2',
-                "name": station.name,
-                "description": fontstyle + '<a style="text-decoration:none;font-family:Metrophobic;" target="_blank" href="' + station.url + '"><table>' +
-                  colored(station.name, metro.lines, station.lines, station.branches) +
-                  '</table></a>',
-                "position": {
-                  "cartographicDegrees": [station.lon, station.lat, 180]
-                },
-                "label": {
-                  "fillColor": {
-                    "rgba": Cesium.Color.fromBytes(station.color[0], station.color[1],
-                      station.color[2], station.color[3]).brighten(0.4, new Cesium.Color()).toBytes()
-                  },
-                  // "fillColor": { "rgba": station.color },
-                  // "fillColor": { "rgba": [red, green, blue, 255] },
-                  "font": ((station.lines.length > 1) ? 14 : 12) + "pt " + myfont,
-                  "horizontalOrigin": "CENTER",
-                  "pixelOffset": {
-                    "cartesian2": [0, 0]
-                  },
-                  "translucencyByDistance": {
-                    "nearFarScalar": [15000, 1, 19000, 0]
-                  },
-                  "outlineColor": { "rgba": (dark) ? [0, 0, 0, 255] : [255, 255, 255, 255] },
-                  "outlineWidth": ((station.lines.length > 1) ? 2 : 2),
-                  "style": "FILL_AND_OUTLINE",
-                  "text": station.name
-                }
-              })
+              loaddata[metro.url].push(get_station_label(metro, station))
+          });
+          metro.lines.forEach(function (line, i) {
+            mobileload = (mobile) ? loaddata[metro.url] : loaddata['labels']
+            mobileload.push(get_line_glyph(metro, line))
           })
         }
       })
 
       var viewer = new Cesium.Viewer('cesiumContainer', {
         imageryProvider: new Cesium.UrlTemplateImageryProvider({
-          url: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',
-          credit: 'Tiles © Esri — Earthstar Geographics'
+          credit: 'Tiles © Esri — Earthstar Geographics',
+          url: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}'
         }),
         baseLayerPicker: false,
         sceneModePicker: false,
@@ -437,16 +616,82 @@
         if (mstep) clearTimeout(mstep)
       }
 
+
+      function clearCityLayers() {
+        while (viewer.dataSources.length > 1) {
+          viewer.dataSources.remove(viewer.dataSources.get(viewer.dataSources.length - 1), true);
+        }
+        loaded = [];
+        osmGotAny = false;
+      }
+
+      function setSourceLabel(kind) {
+        var el = d3.select('#source');
+        if (el.empty()) return;
+        if (kind === 'osm') {
+          el.html('🗺 OSM geometry (Wayback maps.me) · more current, less curated — <a href="#" id="modeflip" style="color:' + theme + ';">switch to metrolinemap</a>');
+        } else if (kind === 'fallback') {
+          el.html('⚠ OSM unavailable · showing curated metrolinemap — <a href="#" id="modeflip" style="color:' + theme + ';">retry OSM</a>');
+        } else {
+          el.html('Ⓜ curated <b><a target="_blank" href="//metrolinemap.com">metrolinemap.com</a></b> · lags a bit — <a href="#" id="modeflip" style="color:' + theme + ';">switch to OSM</a>');
+        }
+        d3.select('#modeflip').on('click', function (event) {
+          if (event && event.preventDefault) event.preventDefault();
+          toggleDataMode();
+        });
+        var badge = d3.select('#modebadge');
+        if (!badge.empty()) {
+          badge.text(dataMode === 'osm' ? 'Mode: OSM (live-ish)' : 'Mode: curated metrolinemap');
+        }
+        var btn = d3.select('#modetoggle');
+        if (!btn.empty()) {
+          btn.text(dataMode === 'osm' ? '🗺 OSM' : 'Ⓜ MLM');
+          btn.attr('title', dataMode === 'osm'
+            ? 'OSM geometry (more up to date, unreliable) — click for curated metrolinemap'
+            : 'Curated metrolinemap (lags a bit) — click for OSM');
+        }
+        try {
+          var u = new URL(window.location.href);
+          if (dataMode === 'osm') u.searchParams.set('mode', 'osm');
+          else u.searchParams.delete('mode');
+          history.replaceState(null, '', u.pathname + u.search + u.hash);
+        } catch (e) { }
+      }
+
+      function toggleDataMode() {
+        dataMode = (dataMode === 'osm') ? 'metrolinemap' : 'osm';
+        var id = stationnames[currentstation] ? name2url[stationnames[currentstation]] : start;
+        // prefer current fly target
+        try {
+          if (typeof data !== 'undefined' && data && data.url) id = data.url;
+          else if (d3.select('#citydrop').node() && name2url[d3.select('#citydrop').node().value])
+            id = name2url[d3.select('#citydrop').node().value];
+        } catch (e) { }
+        clearCityLayers();
+        setSourceLabel(dataMode === 'osm' ? 'osm' : 'metrolinemap');
+        fly(id);
+      }
+
       function fly(id) {
 
         data = qdata[id]
-        // console.log(data)
         currentstation = name2id[data.name]
 
         if (loaded.indexOf(id) < 0) {
-          console.log('Loading data for ' + data.name + '...')
-          viewer.dataSources.add(Cesium.CzmlDataSource.load(loaddata[id]))
+          console.log('Loading data for ' + data.name + ' [' + dataMode + ']...')
           loaded.push(id);
+          if (dataMode === 'osm') {
+            osmGotAny = false;
+            if (data['lr'] && data['lr'].length) {
+              get_yaml(data, data['lr'].length - 1)
+            } else {
+              viewer.dataSources.add(Cesium.CzmlDataSource.load(loaddata[id]))
+              setSourceLabel('fallback')
+            }
+          } else {
+            viewer.dataSources.add(Cesium.CzmlDataSource.load(loaddata[id]))
+            setSourceLabel('metrolinemap')
+          }
         }
 
         d3.select('#citydrop').node().value = data.name
@@ -502,8 +747,6 @@
         }, d * 1000)
 
       }
-
-      var start = 'https://www.metrolinemap.com/metro/budapest/'
 
       var basedesc = 'Loading ...'
       var basetitle = '&nbsp;<b>🚇</b> Metrocyclopaedia'
@@ -597,24 +840,13 @@
         .attr("title", "data visualizations")
         .attr('href', 'https://public.flourish.studio/story/193465/embed')
         .style('font-size', '20px')
-      d3.select(".cesium-viewer-toolbar").insert("div")
-        .attr("class", "cesium-button cesium-toolbar-button material-icons")
-        .style("padding-left", "2px")
-        .style("padding-top", "2px")
-        .append('a')
-        .text("📝")//〽
-        .attr('target', '_blank')
-        .attr("title", "description")
-        .attr('href', 'https://cutt.ly/2r2ntXY')
-        .style('font-size', '20px')
+        .on('click', function () { next(); })
       d3.select(".cesium-viewer-toolbar").insert("div")
         .attr("class", "cesium-button")
-        // .style("width", "100px")
+        .style("width", "130px")
         .style("height", "24px")
         .style('margin-bottom', '-12px')
         .style('padding-top', '2px')
-        .style("padding-right", "5px")
-        .style("padding-left", "8px")
         .html('<input list="cities" id="citydrop" placeholder="Enter city name..." name="city"/><datalist id="cities"></datalist>')
 
       metros.sortOn('name', true)
@@ -628,7 +860,7 @@
         .style('font-size', '14px')
         .style('color', theme)
         .style("height", "18px")
-        .style("width", "160px")
+        .style("width", "128px")
         .style('border', 'none')
 
       d3.select('#citydrop').on('change', function () {
@@ -647,6 +879,19 @@
         d3.select('#citydrop').node().value = stationnames[currentstation]
       })
 
+      d3.select(".cesium-viewer-toolbar").insert("div")
+        .attr("class", "cesium-button cesium-toolbar-button")
+        .style("padding", "0 6px")
+        .style("min-width", "52px")
+        .append('a')
+        .attr('id', 'modetoggle')
+        .text(dataMode === 'osm' ? '🗺 OSM' : 'Ⓜ MLM')
+        .attr("title", dataMode === 'osm'
+          ? 'OSM geometry (more up to date, unreliable) — click for curated metrolinemap'
+          : 'Curated metrolinemap (lags a bit) — click for OSM')
+        .style('font-size', '13px')
+        .style('font-family', "'Metrophobic', sans-serif")
+        .on('click', function () { toggleDataMode(); })
       d3.select(".cesium-viewer-toolbar").insert("div")
         .attr("class", "cesium-button cesium-toolbar-button material-icons")
         .style("padding-left", "5px")
@@ -675,8 +920,7 @@
       d3.select("#subs").append("div")
         .attr("class", "cesium-viewer-cesiumWidgetContainer")
         .html('<div id="info" style="font-size:20px;"><div id="title">' + basetitle + '</div>' +
-          '<div id="source" style="font-size:15px;margin-top:5px;margin-left:10px;color:' + theme + ';">Ⓜ based on <b>' +
-          '<a target="_blank" href="//metrolinemap.com">metrolinemap.com</a></b></div>' +
+          '<div id="source" style="font-size:15px;margin-top:5px;margin-left:10px;color:' + theme + ';"></div>' +
           '<div>' +
           '<svg height="20" width="300"><line x1="0" y1="15" x2="235" y2="15" style="stroke:' + theme + ';stroke-width:1" />' +
           '</div>' +
@@ -753,6 +997,7 @@
         }
       }, false);
 
+      setSourceLabel(dataMode === 'osm' ? 'osm' : 'metrolinemap');
       fly(start)
 
     })
