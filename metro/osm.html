@@ -552,13 +552,13 @@
             hexToRgb(color(metro.lines, station.lines, station.branches)[0]).b, opacity]
 
             mobileload = (mobile) ? loaddata[metro.url] : loaddata['labels']
-            // mobileload.push(get_station_glyph(metro, station));
-            // if (!mobile)
-            //   loaddata[metro.url].push(get_station_label(metro, station))
+            mobileload.push(get_station_glyph(metro, station));
+            if (!mobile)
+              loaddata[metro.url].push(get_station_label(metro, station))
           });
           metro.lines.forEach(function (line, i) {
             mobileload = (mobile) ? loaddata[metro.url] : loaddata['labels']
-            // mobileload.push(get_line_glyph(metro, line))
+            mobileload.push(get_line_glyph(metro, line))
           })
         }
       })
@@ -601,11 +601,11 @@
 
         if (loaded.indexOf(id) < 0) {
           console.log('Loading data for ' + data.name + '...')
-          // viewer.dataSources.add(Cesium.CzmlDataSource.load(loaddata[id]))
+          // Always load metrolinemap base; OSM Wayback overlay is additive when available
+          viewer.dataSources.add(Cesium.CzmlDataSource.load(loaddata[id]))
           loaded.push(id);
-          //
-          get_yaml(data, data['lr'].length - 1)
-          //
+          if (data['lr'] && data['lr'].length)
+            get_yaml(data, data['lr'].length - 1)
         }
 
         d3.select('#citydrop').node().value = data.name
