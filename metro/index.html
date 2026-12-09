@@ -374,43 +374,66 @@
         '<style>html,body,div,a,td,table{color: ' + stationcolor + ';text-decoration:none;overflow:hidden;}</style>';
 
       function color(mlines, slines, sbranches) {
-        e = []
-        if (slines.length > 1) {
-          c = (dark) ? '#dddddd' : '#aaaaaa'
-          cs = []
-          slines.forEach(function (sline) {
+        // Station line labels often differ from line.name ("Subway Line" vs "Su",
+        // "Line 1" vs "1"). Prefer branch-id match, then exact name, then fuzzy.
+        var e = []
+        var matched = []
+        var seen = {}
+        function addLine(line) {
+          var key = String(line.id)
+          if (seen[key]) return
+          seen[key] = true
+          matched.push(line)
+        }
+        (sbranches || []).forEach(function (branch) {
+          mlines.forEach(function (line) {
+            if (String(line.id) === String(branch)) addLine(line)
+          })
+        })
+        if (matched.length === 0) {
+          (slines || []).forEach(function (sline) {
             mlines.forEach(function (line) {
-              if (line.name == sline) {
-                ci = line.color.toLowerCase()
-                if (cs.indexOf(ci) < 0) cs.push(ci)
+              if (line.name == sline) addLine(line)
+            })
+          })
+        }
+        if (matched.length === 0) {
+          (slines || []).forEach(function (sline) {
+            var a = String(sline).toLowerCase()
+            mlines.forEach(function (line) {
+              var b = String(line.name).toLowerCase()
+              if (!b) return
+              if (a.indexOf(b) >= 0 || b.indexOf(a) >= 0) addLine(line)
+              else {
+                var am = a.match(/(\d+[a-z]?)/)
+                var bm = b.match(/(\d+[a-z]?)/)
+                if (am && bm && am[1] === bm[1]) addLine(line)
               }
             })
           })
-          if (cs.length == 1) c = cs[0]
         }
-        else {
-          c = '#888888'
-          mlines.forEach(function (line) {
-            if (line.name == slines[0]) {
-              c = line.color.toLowerCase()
-              sbranches.forEach(function (branch) {
-                if (line.id == branch) {
-                  e.push(line.branch)
-                }
-              })
-            }
-          })
-        }
+        matched.forEach(function (line) {
+          if (line.branch) e.push(line.branch)
+        })
+        var cs = []
+        matched.forEach(function (line) {
+          var ci = String(line.color || '').toLowerCase()
+          if (ci && cs.indexOf(ci) < 0) cs.push(ci)
+        })
+        var c
+        if (cs.length === 1) c = cs[0]
+        else if (cs.length > 1) c = (dark) ? '#dddddd' : '#aaaaaa'
+        else c = '#888888'
         return [c, e]
       }
 
       function hexToRgb(hex) {
-        var result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+        var result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(String(hex || ''));
         return result ? {
           r: parseInt(result[1], 16),
           g: parseInt(result[2], 16),
           b: parseInt(result[3], 16)
-        } : null;
+        } : { r: 136, g: 136, b: 136 };
       }
 
       function degrees(path) {
