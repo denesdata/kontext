@@ -141,6 +141,7 @@
         margin-top: -15px !important;
       }
     }
+    .cesium-infoBox, .cesium-selection-wrapper { display: none !important; }
   </style>
 </head>
 
@@ -618,8 +619,9 @@
         sceneModePicker: false,
         shouldAnimate: true,
         animation: false,
+        infoBox: false,
+        selectionIndicator: false,
         // geocoder: false,
-        // selectionIndicator : false,
         homeButton: false,
         timeline: false,
         navigationInstructionsInitiallyVisible: false
@@ -713,8 +715,7 @@
         d3.select('#citydrop').node().value = data.name
 
         setTimeout(function () {
-          viewer.selectedEntity = viewer.dataSources.get([0]).entities.getById(id)
-          viewer.infoBox.viewModel.closeClicked.raiseEvent(this)
+          try { viewer.selectedEntity = viewer.dataSources.get([0]).entities.getById(id) } catch (e) { }
           d3.select("#title").html('<a target="_blank" href="' + data.url + '">&nbsp;<b>' + data.year + '</b> 🚇 ' + data.name + '</a>')
           d3.select("#desc").text((mobile) ? (data.desc.split('.').slice(0, 2).join('.') + '.') : data.desc)
 
@@ -896,10 +897,13 @@
       })
 
       d3.select(".cesium-viewer-toolbar").insert("div")
-        .attr("class", "cesium-button cesium-toolbar-button")
-        .style("padding", "2px 12px")
-        .style("min-width", "118px")
-        .style("width", "118px")
+        .attr("class", "cesium-button")
+        .style("width", "140px")
+        .style("min-width", "140px")
+        .style("height", "28px")
+        .style("margin-bottom", "-12px")
+        .style("padding", "4px 8px")
+        .style("box-sizing", "border-box")
         .append('a')
         .attr('id', 'modetoggle')
         .text(dataMode === 'osm' ? '🗺 OSM data' : 'Ⓜ curated')
@@ -908,9 +912,10 @@
           : 'Curated metrolinemap (lags a bit) — click for OSM')
         .style('font-size', '13px')
         .style('font-family', "'Metrophobic', sans-serif")
-        .style('display', 'inline-block')
+        .style('display', 'block')
         .style('width', '100%')
         .style('text-align', 'center')
+        .style('line-height', '20px')
         .on('click', function () { toggleDataMode(); })
       d3.select(".cesium-viewer-toolbar").insert("div")
         .attr("class", "cesium-button cesium-toolbar-button material-icons")
