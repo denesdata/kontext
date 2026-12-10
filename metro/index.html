@@ -181,7 +181,7 @@
   <script data-cfasync="false">
     Cesium.Ion.defaultAccessToken = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiJiZWYxMTQwMC1iZjRiLTQ2ZmQtYTk0MS0zNGI3MjI1MzRlZTYiLCJpZCI6MTY5MjcsInNjb3BlcyI6WyJhc3IiLCJnYyJdLCJpYXQiOjE1NzEzMjU3ODd9.InYGD_zyuB-tFLaIahXGyU5SoYyd5tjI3EaInQ5zrOs';
     var mobile = (window.matchMedia("(any-pointer:coarse)").matches);
-    JSZipUtils.getBinaryContent("metrosx.zip", function (err, rawdata) {
+    JSZipUtils.getBinaryContent("metrosx.zip?v=f126ecde9737", function (err, rawdata) {
       var zip = new JSZip(rawdata);
       var qdata = JSON.parse(zip.files["metrosx.json"].asText());
       var metros = Object.values(qdata)
@@ -234,7 +234,7 @@
         if (osmDataFiles) { cb(osmDataFiles); return; }
         if (osmDataLoading) { osmDataLoading.push(cb); return; }
         osmDataLoading = [cb];
-        JSZipUtils.getBinaryContent('osmdata.zip', function (err, raw) {
+        JSZipUtils.getBinaryContent('osmdata.zip?v=4d341e00e6b9', function (err, raw) {
           var files = {};
           if (!err && raw) {
             try { files = new JSZip(raw).files || {}; } catch (e) { files = {}; }
@@ -266,7 +266,7 @@
           return;
         }
         if (true) {
-          lr = metro['lr'][iteration]
+          var lr = metro['lr'][iteration]
           // console.log(lr, iteration)
           console.log('Loading OSM data for ' + lr.name + '...')
           lr.url = 'https://www.openstreetmap.org/';
@@ -319,14 +319,17 @@
                       var ids = ylinesByRef[ref] || []
                       var pos = ylineRefPos[ref] || 0
                       var id = ids[pos]
-                      if (id !== undefined) {
-                        ylineRefPos[ref] = pos + 1
-                        feature.geometry.coordinates.forEach(function (c) {
-                          ylines[id].path.push({ 'lat': c[1], 'lng': c[0] })
-                        })
-                        if (feature.properties.stroke) ylines[id].color = feature.properties.stroke
-                        if (feature.properties.name) ylines[id].branch = feature.properties.name
+                      if (id === undefined) {
+                        id = 'geometry-' + Object.keys(ylines).length;
+                        ylines[id] = { name: ref, id: id, branch: '', color: '', path: [] };
+                      } else {
+                        ylineRefPos[ref] = pos + 1;
                       }
+                      feature.geometry.coordinates.forEach(function (c) {
+                        ylines[id].path.push({ 'lat': c[1], 'lng': c[0] });
+                      });
+                      if (feature.properties.stroke) ylines[id].color = feature.properties.stroke;
+                      if (feature.properties.name) ylines[id].branch = feature.properties.name;
                     }
                     else if (feature.geometry.type == "Point") {
                       if (feature.properties && feature.properties.name) {
@@ -341,21 +344,21 @@
                   if (Object.keys(yamldoc).indexOf('transfers') > -1) {
                     if (yamldoc.transfers) {
                       yamldoc.transfers.forEach(function (transfer) {
-                        common = sharedStart(transfer)
+                        var names = transfer.map(station_cleaner).filter(function (name) {
+                          return !!ystations[name];
+                        });
+                        if (names.length < 2) return;
+                        var common = sharedStart(names);
                         if (common) {
-                          ystations[common] = ystations[station_cleaner(transfer[0])]
-                          ystations[common]['name'] = common
-                          transfer.forEach(function (station, i) {
-                            if (i > 0) {
-                              ystations[common]['lines'] = ystations[common]['lines'].concat(
-                                ystations[station_cleaner(station)]['lines'])
-                              ystations[common]['branches'] = ystations[common]['branches'].concat(
-                                ystations[station_cleaner(station)]['branches'])
-                            }
-                          })
-                          transfer.forEach(function (station, i) {
-                            delete ystations[station_cleaner(station)];
-                          })
+                          var merged = ystations[names[0]];
+                          names.slice(1).forEach(function (name) {
+                            merged.lines = merged.lines.concat(ystations[name].lines);
+                            merged.branches = merged.branches.concat(ystations[name].branches);
+                          });
+                          names.forEach(function (name) { delete ystations[name]; });
+                          merged.lines = Array.from(new Set(merged.lines));
+                          merged.name = common;
+                          ystations[common] = merged;
                         }
                       })
                     }
@@ -368,7 +371,7 @@
                   if (!mobile)
                     ydata.push(get_metro_label(lr));
 
-                  lr.stations.forEach(function (station, i) {
+                  lr.stations.filter(function (station) { return station.lat !== 0 || station.lon !== 0; }).forEach(function (station, i) {
 
                     radius = (station.lines.length > 1) ? 150 : 100;
                     height = (station.lines.length > 1) ? 120 : 100;
@@ -381,7 +384,7 @@
                     if (!mobile)
                       ydata.push(get_station_label(lr, station))
                   });
-                  lr.lines.forEach(function (line) {
+                  lr.lines.filter(function (line) { return line.path.length > 1; }).forEach(function (line) {
                     ydata.push(get_line_glyph(lr, line))
                   })
 
@@ -736,7 +739,7 @@
         var el = d3.select('#source');
         if (el.empty()) return;
         if (kind === 'osm') {
-          el.html('🗺 OSM geometry · more current, less curated');
+          el.html('🗺 OSM-derived snapshot · some geometry reconstructed');
         } else if (kind === 'fallback') {
           el.html('Ⓜ curated metrolinemap · OSM dump missing for this city');
         } else {
@@ -746,8 +749,8 @@
         if (!btn.empty()) {
           btn.text(dataMode === 'osm' ? '🗺 OSM data' : 'Ⓜ curated');
           btn.attr('title', dataMode === 'osm'
-            ? 'OSM geometry (more up to date, unreliable) — click for curated metrolinemap'
-            : 'Curated metrolinemap (lags a bit) — click for OSM');
+            ? 'OSM-derived snapshot, with some reconstructed data — click for curated metrolinemap'
+            : 'Curated metrolinemap — click for OSM-derived snapshot');
         }
         try {
           var u = new URL(window.location.href);
@@ -1090,8 +1093,8 @@
         .attr('id', 'modetoggle')
         .text(dataMode === 'osm' ? '🗺 OSM data' : 'Ⓜ curated')
         .attr("title", dataMode === 'osm'
-          ? 'OSM geometry (more up to date, unreliable) — click for curated metrolinemap'
-          : 'Curated metrolinemap (lags a bit) — click for OSM')
+          ? 'OSM-derived snapshot, with some reconstructed data — click for curated metrolinemap'
+          : 'Curated metrolinemap — click for OSM-derived snapshot')
         .style('font-family', "'Metrophobic' sans-serif")
         .style('font-size', '14px')
         .style('color', theme)
