@@ -259,15 +259,15 @@
                   ylines = {}
                   ystations = {}
                   ydata = [czml]
-                  // console.log(yamldoc, jsondoc)
+                  // Match geojson LineStrings to yaml itineraries by ref — NOT by
+                  // feature index (Points used to shift ids → wrong/inverted colors).
                   co = 0;
                   yamldoc.routes.forEach(function (route) {
-                    itineraries = {}
                     Object.values(route.itineraries).forEach(function (itinerary) {
                       id = String(co)
                       co = co + 1;
                       branch = station_cleaner(itinerary.slice(0, 1)) + ' - ' + station_cleaner(itinerary.slice(itinerary.length - 1))
-                      ylines[id] = { "name": route.ref, "id": id, "branch": branch, "color": '', 'path': [] }
+                      ylines[id] = { "name": route.ref, "id": id, "branch": branch, "color": route.colour || '', 'path': [] }
                       route.stations.forEach(function (station) {
                         if (Object.keys(ystations).indexOf(station) < 0) {
                           ystations[station] = { 'lines': [], 'branches': [], 'url': '#', 'color': route.colour, 'name': station, 'lat': 0, 'lon': 0 }
@@ -279,22 +279,30 @@
                       })
                     })
                   })
-                  co = 0;
+                  var ylinesByRef = {}
+                  Object.keys(ylines).forEach(function (id) {
+                    var ref = ylines[id].name
+                    if (!ylinesByRef[ref]) ylinesByRef[ref] = []
+                    ylinesByRef[ref].push(id)
+                  })
+                  var ylineRefPos = {}
                   jsondoc.features.forEach(function (feature) {
-                    id = String(co)
-                    co = co + 1;
                     if (feature.geometry.type == "LineString") {
-                      if (Object.keys(ylines).indexOf(id) > -1) {
+                      var ref = (feature.properties && feature.properties.ref) || ''
+                      var ids = ylinesByRef[ref] || []
+                      var pos = ylineRefPos[ref] || 0
+                      var id = ids[pos]
+                      if (id !== undefined) {
+                        ylineRefPos[ref] = pos + 1
                         feature.geometry.coordinates.forEach(function (c) {
                           ylines[id].path.push({ 'lat': c[1], 'lng': c[0] })
                         })
-                        ylines[id].color = feature.properties.stroke;
-                        ylines[id].name = feature.properties.ref
-                        ylines[id].branch = feature.properties.name
+                        if (feature.properties.stroke) ylines[id].color = feature.properties.stroke
+                        if (feature.properties.name) ylines[id].branch = feature.properties.name
                       }
                     }
                     else if (feature.geometry.type == "Point") {
-                      if (Object.keys(feature.properties).indexOf('name') > -1) {
+                      if (feature.properties && feature.properties.name) {
                         station = feature.properties.name
                         if (Object.keys(ystations).indexOf(station) > -1) {
                           ystations[station]['lon'] = feature.geometry.coordinates[0];
