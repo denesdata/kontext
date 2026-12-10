@@ -141,6 +141,30 @@
         margin-top: -15px !important;
       }
     }
+
+    #searchwrap { position: relative; display: inline-block; }
+    #citydrop { outline: none; }
+    #searchdrop {
+      display: none; position: absolute; top: 100%; left: 0; z-index: 9999;
+      width: 260px; max-height: 320px; overflow-y: auto;
+      background: rgba(20,20,20,.95); border: 1px solid #FFD166;
+      border-radius: 0 0 6px 6px; font-family: 'Metrophobic', sans-serif;
+      box-shadow: 0 4px 12px rgba(0,0,0,.6);
+    }
+    #searchdrop .sd-item {
+      padding: 6px 10px; cursor: pointer; font-size: 13px; color: #FFD166;
+      border-bottom: 1px solid rgba(255,209,102,.15);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    #searchdrop .sd-item:hover, #searchdrop .sd-item.sd-active {
+      background: rgba(255,209,102,.2);
+    }
+    #searchdrop .sd-item .sd-year { font-size: 11px; opacity: .6; margin-left: 8px; white-space: nowrap; }
+    #searchdrop .sd-empty { padding: 8px 10px; font-size: 12px; opacity: .5; }
+    #autoplaybtn { cursor: pointer; user-select: none; }
+    .interchange-hdr { font-size: 11px; opacity: .7; padding: 2px 0 4px; border-bottom: 1px solid rgba(255,209,102,.3); margin-bottom: 4px; }
+    .change-to { font-size: 11px; opacity: .8; padding-top: 4px; border-top: 1px solid rgba(255,209,102,.2); margin-top: 4px; }
+    .change-to span { display: inline-block; padding: 1px 5px; margin: 1px 2px; border-radius: 3px; font-size: 10px; color: #fff; text-shadow: 1px 1px 0 #000; }
   </style>
 </head>
 
@@ -177,6 +201,9 @@
       loaded = [];
       show_osm_metros = true;
       var osmGotAny = false;
+      var preloadCache = {}; // id → CzmlDataSource promise (curated)
+      var autoplayTimer = null;
+      var autoplayOn = false;
       var osmDataFiles = null; // JSZip files from osmdata.zip
       var osmDataLoading = null;
       var dataMode = (function () {
@@ -470,14 +497,36 @@
       }
 
       function colored(station, mlines, slines, sbranches) {
-        r = ''
+        var r = ''
+        // Interchange header for multi-line stations
+        if (slines.length > 1) {
+          r += '<tr><td colspan="2" class="interchange-hdr">⇄ Interchange · ' + slines.length + ' lines</td></tr>'
+        }
         slines.forEach(function (line) {
-          r = r + '<tr><td style="text-align:center;padding:3px;text-shadow: 1px 1px 0px #000000;font-family:' + myfont + ';background-color:' +
-            color(mlines, [line], sbranches)[0] + ';">' +
-            line + '</td><td style="padding-left:3px;">' +
-            branches(color(mlines, [line], sbranches)[1]) +
-            '</tr></td>'
+          // Filter branches to only those belonging to THIS line (fixes color mismatch)
+          var lineBranches = (sbranches || []).filter(function (b) {
+            return mlines.some(function (ml) { return String(ml.id) === String(b) && ml.name === line })
+          })
+          if (lineBranches.length === 0) lineBranches = sbranches // fallback
+          var c = color(mlines, [line], lineBranches)
+          r += '<tr><td style="text-align:center;padding:3px;text-shadow:1px 1px 0px #000;font-family:' + myfont + ';background-color:' +
+            c[0] + ';color:#fff;border-radius:3px;">' +
+            line + '</td><td style="padding-left:5px;">' +
+            branches(c[1]) + '</td></tr>'
         })
+        // "Change to" summary for interchanges
+        if (slines.length > 1) {
+          r += '<tr><td colspan="2" class="change-to">Change to: '
+          slines.forEach(function (line) {
+            var lineBranches = (sbranches || []).filter(function (b) {
+              return mlines.some(function (ml) { return String(ml.id) === String(b) && ml.name === line })
+            })
+            if (lineBranches.length === 0) lineBranches = sbranches
+            var c = color(mlines, [line], lineBranches)[0]
+            r += '<span style="background:' + c + '">' + line + '</span>'
+          })
+          r += '</td></tr>'
+        }
         return r
       }
 
@@ -722,6 +771,42 @@
         fly(id);
       }
 
+
+      function preloadCity(id) {
+        if (preloadCache[id] || !loaddata[id]) return;
+        try { preloadCache[id] = Cesium.CzmlDataSource.load(loaddata[id]); } catch (e) { }
+      }
+
+      function preloadNext(n) {
+        for (var k = 1; k <= n; k++) {
+          var idx = (currentstation + k) % stationkeys.length;
+          preloadCity(stationkeys[idx]);
+        }
+      }
+
+      function startAutoplay() {
+        stopAutoplay();
+        autoplayOn = true;
+        var btn = d3.select('#autoplaybtn');
+        if (!btn.empty()) btn.text('⏸');
+        preloadNext(2);
+        autoplayTimer = setInterval(function () {
+          next();
+          preloadNext(2);
+        }, 15000);
+      }
+
+      function stopAutoplay() {
+        autoplayOn = false;
+        if (autoplayTimer) { clearInterval(autoplayTimer); autoplayTimer = null; }
+        var btn = d3.select('#autoplaybtn');
+        if (!btn.empty()) btn.text('▶');
+      }
+
+      function toggleAutoplay() {
+        if (autoplayOn) stopAutoplay(); else startAutoplay();
+      }
+
       function fly(id) {
 
         data = qdata[id]
@@ -729,7 +814,6 @@
 
         if (loaded.indexOf(id) < 0) {
           console.log('Loading data for ' + data.name + ' [' + dataMode + ']...')
-          // Drop any previous city/OSM layers so modes never stack
           clearCityLayers();
           loaded.push(id);
           if (dataMode === 'osm') {
@@ -737,11 +821,15 @@
             if (data['lr'] && data['lr'].length) {
               get_yaml(data, data['lr'].length - 1)
             } else {
-              viewer.dataSources.add(Cesium.CzmlDataSource.load(loaddata[id]))
+              var dsP = preloadCache[id] || Cesium.CzmlDataSource.load(loaddata[id]);
+              preloadCache[id] = dsP;
+              viewer.dataSources.add(dsP);
               setSourceLabel('fallback')
             }
           } else {
-            viewer.dataSources.add(Cesium.CzmlDataSource.load(loaddata[id]))
+            var dsP = preloadCache[id] || Cesium.CzmlDataSource.load(loaddata[id]);
+            preloadCache[id] = dsP;
+            viewer.dataSources.add(dsP);
             setSourceLabel('metrolinemap')
           }
         }
@@ -807,14 +895,16 @@
         // d3.select("#desc").html('<img src="https://cesium.com/downloads/cesiumjs/releases/1.63/Build/Cesium/Widgets/Images/NavigationHelp/MouseLeft.svg"/>'+
         // '<img src="https://cesium.com/downloads/cesiumjs/releases/1.63/Build/Cesium/Widgets/Images/NavigationHelp/MouseRight.svg"/>'
         // );
-        d3.select("#desc").html('<div>&nbsp;Last updated on <b>17/02/2020</b><br>&nbsp;</div><table><tr><td class="leftq"><div><b>Left click</b><br>on city</td>' +
+        d3.select("#desc").html('<div>&nbsp;2026 data · curated ⇄ OSM<br>&nbsp;</div><table><tr><td class="leftq"><div><b>Left click</b><br>on city</td>' +
           '<td class="rightq">fly to city</div></td></tr>' +
           '<tr><td class="leftq"><div><b>Left click</b><br>on station</td><td class="rightq">view lines</div></td></tr>' +
           '<tr><td class="leftq"><div><b>Left click</b><br>and drag</td><td class="rightq">pan</div></td></tr>' +
           '<tr><td class="leftq"><div><b>Right click</b></td><td class="rightq">stop tour</div></td></tr>' +
           '<tr><td class="leftq"><div><b>Right click</b><br>and drag</td><td class="rightq">zoom</div></td></tr>' +
           '<tr><td class="leftq"><div><b>Wheel</b></td><td class="rightq">zoom</div></td></tr>' +
-          '<tr><td class="leftq"><div><b>▶</b></td><td class="rightq">next city</div></td></tr>' +
+          '<tr><td class="leftq"><div><b>▶ / ⏸</b></td><td class="rightq">autoplay cities</div></td></tr>' +
+          '<tr><td class="leftq"><div><b>Space</b></td><td class="rightq">toggle autoplay</div></td></tr>' +
+          '<tr><td class="leftq"><div><b>→</b></td><td class="rightq">next city</div></td></tr>' +
           '<tr><td class="leftq bq"><div><b>◀</b></td><td class="rightq bq">previous city</div></td></tr>' +
           '</table>'
         )
@@ -894,16 +984,14 @@
         .on('click', function () { next(); })
       d3.select(".cesium-viewer-toolbar").insert("div")
         .attr("class", "cesium-button")
+        .attr("id", "searchwrap")
         .style("width", "130px")
         .style("height", "24px")
         .style('margin-bottom', '-12px')
         .style('padding-top', '2px')
-        .html('<input list="cities" id="citydrop" placeholder="Enter city name..." name="city"/><datalist id="cities"></datalist>')
+        .html('<input id="citydrop" placeholder="Search city…" name="city" autocomplete="off"/><div id="searchdrop"></div>')
 
       metros.sortOn('name', true)
-      metros.forEach(function (city) {
-        d3.select('#cities').append('option').attr('value', city.name)
-      })
 
       d3.select('#citydrop')
         .style('background', 'none')
@@ -914,20 +1002,81 @@
         .style("width", "128px")
         .style('border', 'none')
 
-      d3.select('#citydrop').on('change', function () {
-        city = d3.select('#citydrop').node().value;
-        d3.select('#citydrop').node().blur();
-        if (Object.keys(name2url).indexOf(city) > -1) {
-          fly(name2url[city]);
+      var sdIdx = -1, sdResults = [];
+
+      function sdRender(filter) {
+        var q = (filter || '').toLowerCase().trim();
+        sdResults = metros.filter(function (m) {
+          return !q || m.name.toLowerCase().indexOf(q) >= 0 ||
+            (m.geo && m.geo.country && m.geo.country.toLowerCase().indexOf(q) >= 0);
+        }).slice(0, 12);
+        sdIdx = sdResults.length ? 0 : -1;
+        var html = '';
+        if (sdResults.length === 0) {
+          html = '<div class="sd-empty">No match</div>';
+        } else {
+          sdResults.forEach(function (m, i) {
+            html += '<div class="sd-item' + (i === sdIdx ? ' sd-active' : '') + '" data-url="' + m.url + '">' +
+              '<span>' + m.name + '</span><span class="sd-year">' + m.year + '</span></div>';
+          });
         }
-      })
+        d3.select('#searchdrop').html(html).style('display', 'block');
+        d3.selectAll('#searchdrop .sd-item').on('click', function () {
+          var url = d3.select(this).attr('data-url');
+          sdClose();
+          stopAutoplay();
+          fly(url);
+        });
+      }
 
-      d3.select('#citydrop').on('mouseover', function () {
-        d3.select('#citydrop').node().value = ''
-      })
+      function sdClose() {
+        d3.select('#searchdrop').style('display', 'none');
+        sdIdx = -1; sdResults = [];
+        d3.select('#citydrop').node().value = stationnames[currentstation] || '';
+      }
 
-      d3.select('#citydrop').on('focusout', function () {
-        d3.select('#citydrop').node().value = stationnames[currentstation]
+      function sdMove(delta) {
+        if (!sdResults.length) return;
+        sdIdx = (sdIdx + delta + sdResults.length) % sdResults.length;
+        d3.selectAll('#searchdrop .sd-item').classed('sd-active', function (d, i) { return i === sdIdx; });
+        var el = document.querySelectorAll('#searchdrop .sd-item')[sdIdx];
+        if (el) el.scrollIntoView({ block: 'nearest' });
+      }
+
+      function sdSelect() {
+        if (sdIdx >= 0 && sdResults[sdIdx]) {
+          var url = sdResults[sdIdx].url;
+          sdClose();
+          stopAutoplay();
+          fly(url);
+        } else {
+          // Try exact / fuzzy match on typed text
+          var v = d3.select('#citydrop').node().value.trim();
+          if (name2url[v]) { sdClose(); stopAutoplay(); fly(name2url[v]); return; }
+          var lower = v.toLowerCase();
+          var hit = metros.find(function (m) { return m.name.toLowerCase().indexOf(lower) >= 0; });
+          if (hit) { sdClose(); stopAutoplay(); fly(hit.url); }
+        }
+      }
+
+      d3.select('#citydrop').on('focus', function () {
+        d3.select('#citydrop').node().value = '';
+        sdRender('');
+      })
+      d3.select('#citydrop').on('input', function () {
+        sdRender(d3.select('#citydrop').node().value);
+      })
+      d3.select('#citydrop').on('keydown', function () {
+        var ev = d3.event;
+        if (ev.key === 'ArrowDown') { ev.preventDefault(); sdMove(1); }
+        else if (ev.key === 'ArrowUp') { ev.preventDefault(); sdMove(-1); }
+        else if (ev.key === 'Enter') { ev.preventDefault(); sdSelect(); }
+        else if (ev.key === 'Escape') { sdClose(); d3.select('#citydrop').node().blur(); }
+      })
+      d3.select('#citydrop').on('blur', function () {
+        setTimeout(function () {
+          if (document.activeElement !== d3.select('#citydrop').node()) sdClose();
+        }, 200);
       })
 
       d3.select(".cesium-viewer-toolbar").insert("div")
@@ -953,6 +1102,16 @@
         .style('text-align', 'center')
         .style('text-decoration', 'none')
         .on('click', function () { toggleDataMode(); })
+      d3.select(".cesium-viewer-toolbar").insert("div")
+        .attr("class", "cesium-button cesium-toolbar-button")
+        .style("padding", "0 4px")
+        .append('a')
+        .attr('id', 'autoplaybtn')
+        .text('▶')
+        .attr('title', 'Autoplay: cycle cities (preloads next 2)')
+        .style('font-size', '16px')
+        .style('cursor', 'pointer')
+        .on('click', function () { toggleAutoplay(); })
       d3.select(".cesium-viewer-toolbar").insert("div")
         .attr("class", "cesium-button cesium-toolbar-button material-icons")
         .style("padding-left", "5px")
@@ -999,6 +1158,7 @@
 
       handler.setInputAction(function (movement) {
         reset();
+        stopAutoplay();
         viewer.camera.cancelFlight();
         d3.select('#citydrop').node().blur();
         return;
@@ -1006,6 +1166,7 @@
 
       handler.setInputAction(function (movement) {
         reset();
+        stopAutoplay();
         viewer.camera.cancelFlight();
         d3.select('#citydrop').node().blur();
         return;
@@ -1013,6 +1174,7 @@
 
       handler.setInputAction(function (movement) {
         reset();
+        stopAutoplay();
         viewer.camera.cancelFlight();
         d3.select('#citydrop').node().blur();
         return;
@@ -1020,6 +1182,7 @@
 
       handler.setInputAction(function (movement) {
         reset();
+        stopAutoplay();
         var feature = scene.pick(movement.position);
         if (Cesium.defined(feature)) {
           if (Object.keys(qdata).indexOf(feature.id.id) > -1) {
@@ -1040,7 +1203,13 @@
       }, Cesium.ScreenSpaceEventType.LEFT_CLICK);
 
       document.addEventListener("keydown", function (event) {
+        // Don't hijack keys while typing in search
+        if (document.activeElement === d3.select('#citydrop').node()) return;
+        if (event.key === ' ' || event.keyCode === 32) {
+          event.preventDefault(); toggleAutoplay(); return;
+        }
         if ((event.keyCode >= 33 && event.keyCode <= 34) || (event.keyCode >= 37 && event.keyCode <= 40)) {
+          stopAutoplay();
           switch (event.keyCode) {
             case 33: // pg up
             case 37: // left
@@ -1049,11 +1218,10 @@
               break;
             case 34: // pg down
             case 39: // right
-            case 40: // down 
+            case 40: // down
               next();
               break;
           }
-
           event.preventDefault();
         }
       }, false);
