@@ -141,7 +141,6 @@
         margin-top: -15px !important;
       }
     }
-    .cesium-infoBox, .cesium-selection-wrapper { display: none !important; }
   </style>
 </head>
 
@@ -621,14 +620,13 @@
             hexToRgb(color(metro.lines, station.lines, station.branches)[0]).g,
             hexToRgb(color(metro.lines, station.lines, station.branches)[0]).b, opacity]
 
-            mobileload = (mobile) ? loaddata[metro.url] : loaddata['labels']
-            mobileload.push(get_station_glyph(metro, station));
+            // Keep city geometry in per-city datasource so mode switch can clear it
+            loaddata[metro.url].push(get_station_glyph(metro, station));
             if (!mobile)
               loaddata[metro.url].push(get_station_label(metro, station))
           });
           metro.lines.forEach(function (line, i) {
-            mobileload = (mobile) ? loaddata[metro.url] : loaddata['labels']
-            mobileload.push(get_line_glyph(metro, line))
+            loaddata[metro.url].push(get_line_glyph(metro, line))
           })
         }
       })
@@ -642,8 +640,8 @@
         sceneModePicker: false,
         shouldAnimate: true,
         animation: false,
-        infoBox: false,
-        selectionIndicator: false,
+        infoBox: true,
+        selectionIndicator: true,
         // geocoder: false,
         homeButton: false,
         timeline: false,
@@ -667,11 +665,14 @@
 
 
       function clearCityLayers() {
+        // Remove all city/OSM datasources; keep only the global labels layer (index 0)
         while (viewer.dataSources.length > 1) {
           viewer.dataSources.remove(viewer.dataSources.get(viewer.dataSources.length - 1), true);
         }
+        try { viewer.selectedEntity = undefined; } catch (e) { }
         loaded = [];
         osmGotAny = false;
+        if (viewer.scene && viewer.scene.requestRender) viewer.scene.requestRender();
       }
 
       function setSourceLabel(kind) {
@@ -720,6 +721,8 @@
 
         if (loaded.indexOf(id) < 0) {
           console.log('Loading data for ' + data.name + ' [' + dataMode + ']...')
+          // Drop any previous city/OSM layers so modes never stack
+          clearCityLayers();
           loaded.push(id);
           if (dataMode === 'osm') {
             osmGotAny = false;
@@ -921,24 +924,26 @@
 
       d3.select(".cesium-viewer-toolbar").insert("div")
         .attr("class", "cesium-button")
-        .style("width", "140px")
-        .style("min-width", "140px")
-        .style("height", "28px")
+        .attr("id", "modetogglewrap")
+        .style("width", "130px")
+        .style("height", "24px")
         .style("margin-bottom", "-12px")
-        .style("padding", "4px 8px")
-        .style("box-sizing", "border-box")
+        .style("padding-top", "2px")
         .append('a')
         .attr('id', 'modetoggle')
         .text(dataMode === 'osm' ? '🗺 OSM data' : 'Ⓜ curated')
         .attr("title", dataMode === 'osm'
           ? 'OSM geometry (more up to date, unreliable) — click for curated metrolinemap'
           : 'Curated metrolinemap (lags a bit) — click for OSM')
-        .style('font-size', '13px')
-        .style('font-family', "'Metrophobic', sans-serif")
+        .style('font-family', "'Metrophobic' sans-serif")
+        .style('font-size', '14px')
+        .style('color', theme)
         .style('display', 'block')
-        .style('width', '100%')
+        .style('width', '128px')
+        .style('height', '18px')
+        .style('line-height', '18px')
         .style('text-align', 'center')
-        .style('line-height', '20px')
+        .style('text-decoration', 'none')
         .on('click', function () { toggleDataMode(); })
       d3.select(".cesium-viewer-toolbar").insert("div")
         .attr("class", "cesium-button cesium-toolbar-button material-icons")
